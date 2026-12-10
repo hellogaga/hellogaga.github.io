@@ -1,0 +1,66 @@
+# Architecture and authoring
+
+## Sources and rendering
+
+Hugo Extended 0.155.3 builds the site without a package install or network requests. The site owns its page shell and visual system. Blowfish 2.98.0 supplies the appearance script, icons, Markdown render hooks and Fuse.js. Project templates take precedence over the vendored theme. The native search dialog requests its local index when opened. Text containers, colours and focus styles are in `assets/css/custom.css`. DM Sans is self-hosted with its SIL Open Font License. Hugo generates responsive WebP previews of the owner-supplied homepage infographic in `assets/images/integrated-energy-system.png`. The image links to the full-resolution original.
+
+Edit identity fields in `data/profile.yaml`. The prior About page supplies the education periods and data analytics background. The contact address and professional links reflect the owner’s updates. The specification supplies the professional identity and positioning. Empty achievement and affiliation lists are omitted from the page. Store only approved public information in this file.
+
+Section introductions live in `content/*/_index.md`. Add entries as leaf bundles with a permanent descriptive slug and an `index.md`. Put `description` in front matter and the longer argument, sources or methodology in Markdown. Use a descriptive title and real publication date for original writing. The home page resolves `featured` and optional `selected` paths from `content/_index.md`. Use `selected` for curated published insights and projects. Unknown and unpublished targets are omitted.
+
+## Records and discovery
+
+| Source | Public fields and outputs |
+| --- | --- |
+| Public profile | About, homepage, footer, Person JSON-LD, `/profile.json` and selected text |
+| `content/insights/<slug>/` | Title, description, date and body. Original essays receive Article JSON-LD. |
+| `content/research/publications/<id>.md` | One reviewed work per file. The overview, catalogue, local record, BibTeX, JSON-LD and `/publications.json` share its publication fields. |
+| `content/projects/<slug>/` | Title, description, `technologies`, `status`, optional `sourceURL` and `documentationURL`. Set `record: software` for SoftwareSourceCode or `record: project` for other case studies. Used by HTML and `/projects.json`. |
+| `content/lab/<slug>/` | Published experiments supply title, description and URL to `/lab/index.json`. The methodology and controls share a stable page. |
+
+Collection exports are JSON arrays. New public fields must be explicitly mapped through `layouts/partials/record.html`. Page metadata connects the WebSite, Person and canonical page identifiers. About owns the stable `/about/#person` identifier. Breadcrumbs reflect the page hierarchy. The RSS feed includes original entries across the four work sections.
+
+`/robots.txt`, `/sitemap.xml` and `/index.xml` support ordinary crawlers and feed readers. `/llms.txt` links to the authoritative pages and feeds. `/llms-full.txt` combines the verified profile with visible prose from pages whose front matter sets `fullText: true`, followed by the public bibliography. `/index.json` serves site search. Discovery templates filter drafts, future and expired entries, including during draft previews. The Markdown export works from rendered prose to omit internal source comments. Keep private records and secrets outside the repository. Treat a preview built with `-D` as local.
+
+## Academic publications
+
+Create a draft with `hugo new content --kind research research/publications/<id>.md`. Choose a permanent descriptive filename such as `zhang-2019-integrated-energy-system.md`. Hugo derives the citation ID from this name. The overview at `/research/` reuses PhD information and verified academic links from `data/profile.yaml`. The eight topic labels come from the Research section front matter.
+
+| Front matter | Meaning |
+| --- | --- |
+| `record: publication`, `publication_type` | Use `journal`, `book_chapter`, `conference`, `editorial` or `thesis`. Hugo reserves `type` for template routing. |
+| `title`, `authors`, `year`, `venue` | Official title, complete ordered names, final bibliographic year as an integer, and journal, proceedings, book or university. Existing records using `journal` as the venue are also supported. |
+| `volume`, `issue`, `pages`, `article_number` | Include fields supported by the source. Quote identifiers with significant leading zeroes. Use an en dash in a page range. |
+| `doi`, `publicationURL` | Store the bare DOI. For work without a DOI, supply a permanent official HTTPS URL. The export’s `url` points to the external work and `record_url` points to the local detail page. |
+| `selected`, `topics` | Use a Boolean and an array of curated Research topics. The overview, available filters and counts derive from public records. |
+| `open_access` | Set a Boolean only with evidence. Omit for unknown. The JSON export uses `null` for unknown. |
+| `isbn`, `urn`, `publisher`, `description` | Optional verified identifiers, publisher and public summary. |
+| `contributor_role`, `owner_credit`, `credit_note` | The default role is author. For an editorial, `editor` changes the byline, BibTeX and structured credit. A verified variant of the owner’s name can be mapped explicitly while retaining the original byline. Explain the evidence in the verification report. |
+
+The `first_author` flag is calculated from the first name in the ordered credits and the contributor role. Record sorting uses group order from `data/publication_types.yaml`, then newest bibliographic year. The full bibliography and citation disclosures are static HTML. Vanilla JavaScript adds local filtering and clipboard copying. Search normalises accents and combines terms across title, credits, venue and topics. Individual publication pages and list items share a stable structured work identifier. A verified contribution links to the existing Person identifier at `/about/#person`.
+
+Use `related_publications` in the front matter of an Insight, project or lab entry to cite specific work in editorial order.
+
+```yaml
+related_publications:
+  - zhang-2019-integrated-energy-system
+  - zhang-2018-energy-flexibility
+```
+
+The shared citation partial rejects unknown or unpublished IDs at build time. Before marking a record public, check the DOI deposit and version of record, reconcile discrepancies against institutional sources and append a dated note to the [verification report](publications-verification.md). Run the production validator after each change.
+
+## Energy Lab
+
+For a new experiment, copy `examples/power-to-energy/` into `content/lab/<permanent-slug>/`. Keep `draft: true` through scientific and editorial review. The development example itself is mounted only by `config/lab-preview/module.toml`.
+
+1. Define the question, system boundary, assumptions, equations, units, limitations, sources and at least one reproducible reference calculation in Markdown. Add `{{< experiment >}}` beneath the explanation.
+2. Describe numeric controls in `inputs.json` using `name`, `label`, `unit`, `min`, `max`, `step` and `default`. The shortcode renders their accessible labels and ranges. Extend the interface for a new input type when a real model requires it.
+3. Export `calculate(values)` and `describe(result)` from `model.js`. Keep calculation separate from DOM and plotting. Select precision appropriate to the inputs and document any rounding.
+4. Export `figure(result, theme)` from `chart.js`. Return Plotly `data` and `layout` objects. Label axes, units and hover values. Use the supplied grid and accent colours. The shared controller updates the result, resets defaults, responds to appearance changes and reports invalid or unavailable results.
+5. Keep public input datasets beside the model as JSON or CSV. For a dataset-backed calculation, load and validate the data before enabling its controls. Check the worked case, limits and failure behaviour before requesting approval.
+
+The full Plotly.js 2.35.3 distribution supports scatter plots and Sankey diagrams. Hugo emits the fingerprinted library, notices and shared module only for pages using the experiment shortcode. The package comes from `plotly.js-dist-min@2.35.3` on npm. Its MIT licence and bundled notices are in `assets/vendor/`. Test a dependency upgrade in the example, including browser requests with networking restricted to localhost. The example uses an illustrative constant load. The three proposed research models await approved scientific inputs.
+
+## Retired addresses
+
+The historical Hugo sections `/blog/`, `/battery/`, `/market/` and their article, daily-report and feed URLs have been retired on the redesign branch. Taxonomy archives such as `/categories/` and `/tags/`, older date-based Jekyll post paths and legacy `/images/` attachments may have external backlinks. The original source is available on [legacy-blog-2026](https://github.com/hellogaga/hellogaga.github.io/tree/legacy-blog-2026). The new 404 page provides navigation. Add a Hugo alias only when the owner identifies an equivalent replacement. The root domain and `/about/` keep their established addresses.

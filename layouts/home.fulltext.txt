@@ -1,0 +1,36 @@
+{{- $p := site.Data.profile -}}
+# {{ site.Title }}
+
+## {{ $p.name }}, {{ $p.credential }}
+
+{{ $p.role }}
+
+{{ $p.biography }}
+
+[Professional profile]({{ (site.GetPage "/about").Permalink }})
+
+### Areas of expertise
+{{ range $p.expertise }}
+- **{{ .title }}** — {{ .description }}
+{{- end }}
+
+### Education
+{{ range $p.education }}
+- {{ .degree }}, {{ .institution }} ({{ .period }})
+{{- end }}
+{{ range partialCached "public-pages.html" site }}{{ if .Params.fullText }}
+
+## {{ .Title }}
+
+[Canonical page]({{ .Permalink }})
+
+{{ .Description }}
+
+{{ partial "public-markdown.html" . }}
+{{ end }}{{ end }}
+## Academic publications
+
+[Research overview]({{ (site.GetPage "/research").Permalink }}) · [Complete publication list]({{ (site.GetPage "/research/publications").Permalink }}) · [Publication database]({{ "publications.json" | absURL }})
+{{ range partialCached "record-list.html" "research" "research" }}
+- {{ if eq .contributor_role "editor" }}Edited by {{ end }}{{ delimit .authors ", " }} ({{ .year }}). [{{ .title }}]({{ .url }}). {{ .venue }}.{{ with .credit_note }} {{ . }}{{ end }}
+{{- end }}

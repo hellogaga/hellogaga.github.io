@@ -1,17 +1,17 @@
-name: Deploy Hugo site to GitHub Pages
+name: Build and validate Zexergy
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'pull_request' && format('hugo-pr-{0}', github.event.number) || 'pages' }}
   cancel-in-progress: false
 
 defaults:
@@ -20,9 +20,13 @@ defaults:
 
 jobs:
   build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     env:
-      HUGO_VERSION: 0.157.0
+      HUGO_VERSION: 0.155.3
     steps:
       - name: Install Hugo CLI
         run: |
@@ -36,6 +40,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Pages
+        if: github.ref == 'refs/heads/main'
         id: pages
         uses: actions/configure-pages@v5
 
@@ -43,19 +48,29 @@ jobs:
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
-          TZ: America/Chicago
+          TZ: Europe/Stockholm
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          hugo \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+          args=(--gc --minify --panicOnWarning)
+          if [[ -n "$PAGES_BASE_URL" ]]; then
+            args+=(--baseURL "${PAGES_BASE_URL%/}/")
+          fi
+          hugo "${args[@]}"
+
+      - name: Validate the generated site
+        run: python3 scripts/validate.py public
 
       - name: Upload artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

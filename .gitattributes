@@ -1,0 +1,2 @@
+# Preserve the upstream distribution byte-for-byte, including on Windows.
+assets/vendor/*.min.js -text -diff linguist-vendored

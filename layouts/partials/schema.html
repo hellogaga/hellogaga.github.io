@@ -1,0 +1,41 @@
+{{ $person := partialCached "person.html" site }}
+{{ $author := dict "@id" (index $person "@id") }}
+{{ $website := dict "@type" "WebSite" "@id" (print site.Home.Permalink "#website") "name" site.Title "url" site.Home.Permalink "inLanguage" "en-GB" "creator" $author }}
+{{ $node := dict "@type" "WebPage" "@id" (print .Permalink "#page") "url" .Permalink "name" .Title "description" (partial "page-description.html" .) "isPartOf" (dict "@id" (index $website "@id")) }}
+{{ $graph := slice $website }}
+{{ if or .IsHome (eq .Section "about") }}{{ $graph = $graph | append $person }}{{ end }}
+{{ if eq .Section "about" }}
+  {{ $node = merge $node (dict "@type" "ProfilePage" "mainEntity" $author) }}
+{{ else if .IsSection }}
+  {{ $node = merge $node (dict "@type" "CollectionPage") }}
+  {{ if and (eq .Section "research") (in (slice "overview" "bibliography") .Layout) }}
+    {{ $records := partialCached "record-list.html" "research" "research" }}
+    {{ if eq .Layout "overview" }}{{ $records = where $records "selected" true }}{{ end }}
+    {{ $items := slice }}
+    {{ range $records }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "item" (partial "publication/schema.html" .)) }}{{ end }}
+    {{ $node = merge $node (dict "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items)) }}
+  {{ end }}
+{{ else if .IsPage }}
+  {{ $r := partial "record.html" . }}
+  {{ $work := dict "@id" (print .Permalink "#work") "@type" "CreativeWork" "name" .Title "description" .Description "url" .Permalink "mainEntityOfPage" (dict "@id" (index $node "@id")) }}
+  {{ if eq .Section "insights" }}{{ $work = merge $work (dict "@type" "Article" "headline" .Title "author" $author) }}
+    {{ with .PublishDate }}{{ $work = merge $work (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ else if and (eq .Section "research") (eq .Params.record "publication") }}
+    {{ $work = merge (partial "publication/schema.html" $r) (dict "mainEntityOfPage" (dict "@id" (index $node "@id"))) }}
+  {{ else if and (eq .Section "projects") (eq .Params.record "software") }}
+    {{ $work = merge $work (dict "@type" "SoftwareSourceCode") }}
+    {{ with $r.sourceURL }}{{ $work = merge $work (dict "codeRepository" .) }}{{ end }}
+  {{ end }}
+  {{ $graph = $graph | append $work }}
+  {{ $node = merge $node (dict "mainEntity" (dict "@id" (index $work "@id"))) }}
+{{ end }}
+{{ if not .IsHome }}
+  {{ $items := slice }}{{ range .Ancestors.Reverse }}
+    {{ $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .LinkTitle "item" .Permalink) }}
+  {{ end }}
+  {{ $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .LinkTitle "item" .Permalink) }}
+  {{ $id := print .Permalink "#breadcrumbs" }}
+  {{ $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $id "itemListElement" $items) }}
+  {{ $node = merge $node (dict "breadcrumb" (dict "@id" $id)) }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" ($graph | append $node) | jsonify | safeJS }}</script>

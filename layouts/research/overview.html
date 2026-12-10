@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<article class="reading research-page">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  <div class="research-intro">{{ .Content }}</div>
+  <h2>Research areas</h2>
+  <ul class="research-areas">{{ range .Params.areas }}<li>{{ . }}</li>{{ end }}</ul>
+  <h2>Academic background</h2>
+  {{ range where site.Data.profile.education "degree" "PhD" }}<p><strong>{{ .degree }}, {{ .institution }}</strong><br>{{ .period }}</p>{{ end }}
+  {{ $records := partialCached "record-list.html" "research" "research" }}
+  {{ range where $records "type" "thesis" }}<p>Doctoral thesis at KTH DiVA · <a href="{{ .url }}">{{ .title }}</a></p>{{ end }}
+  <div class="section-heading"><h2>Selected publications</h2><a href="{{ (site.GetPage "/research/publications").RelPermalink }}">All publications →</a></div>
+  <ul class="citations">{{ range where $records "selected" true }}{{ partial "publication/citation.html" . }}{{ end }}</ul>
+  {{ with site.Data.profile.academic_profiles }}<h2>Academic profiles</h2><ul class="academic-links">{{ range . }}<li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>{{ end }}</ul>{{ end }}
+  {{ with where .RegularPages "Params.record" "ne" "publication" }}<h2>Research notes</h2><ul class="entries">{{ range . }}{{ partial "entry.html" . }}{{ end }}</ul>{{ end }}
+</article>{{ end }}

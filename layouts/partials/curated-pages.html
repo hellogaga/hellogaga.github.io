@@ -1,0 +1,3 @@
+{{ $pages := slice }}
+{{ range . }}{{ with site.GetPage . }}{{ if partial "is-public.html" . }}{{ $pages = $pages | append . }}{{ end }}{{ end }}{{ end }}
+{{ return $pages }}

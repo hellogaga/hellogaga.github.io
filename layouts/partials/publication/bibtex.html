@@ -1,0 +1,17 @@
+{{ $types := dict "journal" "article" "conference" "inproceedings" "book_chapter" "incollection" "editorial" "misc" "thesis" "phdthesis" }}
+{{ $venueKey := index (dict "journal" "journal" "conference" "booktitle" "book_chapter" "booktitle" "editorial" "howpublished" "thesis" "school") .type }}
+{{ $fields := slice
+  (slice "title" .title)
+  (slice (.contributor_role | default "author") (delimit .authors " and "))
+  (slice $venueKey .venue) (slice "year" .year)
+  (slice "volume" .volume) (slice "number" .issue)
+  (slice "pages" (replace (.pages | default "") "–" "--")) (slice "eid" .article_number)
+  (slice "publisher" .publisher) (slice "isbn" .isbn) (slice "doi" .doi) (slice "url" .url) }}
+{{ $lines := slice }}{{ range $fields }}
+  {{ $key := index . 0 }}{{ with index . 1 }}
+    {{ $value := string . }}
+    {{ if not (in (slice "doi" "url") $key) }}{{ $value = replace (replace (replace $value "&" "\\&") "%" "\\%") "_" "\\_" }}{{ end }}
+    {{ $lines = $lines | append (printf "  %s = {%s}" $key $value) }}
+  {{ end }}
+{{ end }}
+{{ return (printf "@%s{%s,\n%s\n}" (index $types .type) .id (delimit $lines ",\n")) }}

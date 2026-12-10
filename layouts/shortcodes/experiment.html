@@ -1,0 +1,20 @@
+{{ $inputs := .Page.Resources.Get "inputs.json" }}
+{{ $model := .Page.Resources.Get "model.js" }}
+{{ $chart := .Page.Resources.Get "chart.js" }}
+{{ if not (and $inputs $model $chart) }}{{ errorf "%s needs inputs.json, model.js and chart.js in its page bundle" .Position }}{{ else }}
+<div class="experiment" data-model="{{ $model.RelPermalink }}" data-chart="{{ $chart.RelPermalink }}">
+  <form hidden>
+    <fieldset><legend>Model inputs</legend>
+      {{ range $inputs | transform.Unmarshal }}
+        <label>{{ .label }} ({{ .unit }})
+          <input type="number" name="{{ .name }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step }}" value="{{ .default }}" required>
+          <small>{{ .min }}–{{ .max }} {{ .unit }}</small>
+        </label>
+      {{ end }}
+      <button class="text-link" type="reset">Reset to defaults</button>
+    </fieldset>
+  </form>
+  <p role="status">Interactive controls require JavaScript. The worked example above gives the reference result.</p>
+  <div class="experiment-chart" role="img" aria-label="Model results chart" hidden></div>
+</div>
+{{ end }}

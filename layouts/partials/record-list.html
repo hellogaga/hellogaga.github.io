@@ -1,0 +1,10 @@
+{{ $records := slice }}
+{{ range partialCached "public-pages.html" site }}{{ if and .IsPage (eq .Section $) }}
+  {{ if or (ne $ "research") (eq .Params.record "publication") }}{{ $records = $records | append (partial "record.html" .) }}{{ end }}
+{{ end }}{{ end }}
+{{ if eq . "research" }}
+  {{ $byYear := sort $records "year" "desc" }}{{ $records = slice }}
+  {{ range site.Data.publication_types }}{{ $records = $records | append (where $byYear "type" .id) }}{{ end }}
+  {{ if ne (len $records) (len $byYear) }}{{ errorf "Every published work needs a recognised publication type" }}{{ end }}
+{{ end }}
+{{ return $records }}

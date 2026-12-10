@@ -1,0 +1,10 @@
+{{ $source := resources.Get "images/integrated-energy-system.png" }}
+{{ $small := $source.Resize "640x webp q90" }}
+{{ $large := $source.Resize "1120x webp q90" }}
+<a class="system-figure" href="{{ $source.RelPermalink }}" title="Open the full-size infographic">
+  <img src="{{ $small.RelPermalink }}"
+    srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+    sizes="(max-width: 600px) 90vw, (max-width: 720px) 550px, (max-width: 1320px) 42vw, 550px"
+    width="{{ $small.Width }}" height="{{ $small.Height }}"
+    alt="Integrated energy system. Wind, solar and biomass or waste heat feed an energy centre with battery and thermal storage. Solid lines show electricity and dashed lines show heat supplied to homes and businesses.">
+</a>

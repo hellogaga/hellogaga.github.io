@@ -1,31 +1,24 @@
-# Navigation Menus
-
 [[main]]
-  name = "Blog"
-  pageRef = "blog"
+  name = "About"
+  pageRef = "/about"
   weight = 10
 
 [[main]]
-  name = "Battery"
-  pageRef = "battery"
+  name = "Insights"
+  pageRef = "/insights"
   weight = 20
 
 [[main]]
-  name = "Market"
-  pageRef = "market"
+  name = "Energy Lab"
+  pageRef = "/lab"
   weight = 30
 
 [[main]]
-  name = "Categories"
-  pageRef = "categories"
+  name = "Research"
+  pageRef = "/research"
   weight = 40
 
 [[main]]
-  name = "Tags"
-  pageRef = "tags"
+  name = "Projects"
+  pageRef = "/projects"
   weight = 50
-
-[[main]]
-  name = "About"
-  pageRef = "about"
-  weight = 60

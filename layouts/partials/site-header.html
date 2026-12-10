@@ -1,0 +1,16 @@
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Zexergy home"><img src="{{ "mark.svg" | relURL }}" width="32" height="32" alt="">{{ site.Params.brand }}</a>
+    <nav aria-label="Main navigation">
+      {{ range site.Menus.main }}
+        <a href="{{ .URL }}" {{ if eq $.RelPermalink .URL }}aria-current="page"{{ else if and $.Section (eq $.Section .Page.Section) }}class="active-section"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <div class="tools">
+      {{ if site.Params.enableSearch }}<button type="button" id="search-button" aria-label="Search Zexergy" aria-keyshortcuts="/" title="Search (/)">{{ partial "icon.html" "search" }}</button>{{ end }}
+      <button type="button" id="appearance-switcher" aria-label="Switch light or dark appearance" title="Switch appearance">
+        <span class="light-only">{{ partial "icon.html" "moon" }}</span><span class="dark-only">{{ partial "icon.html" "sun" }}</span>
+      </button>
+    </div>
+  </div>
+</header>

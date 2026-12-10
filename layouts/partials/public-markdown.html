@@ -1,0 +1,8 @@
+{{/* Work from rendered HTML so source comments and template parameters stay private. */}}
+{{ $s := replaceRE "(?s)<!--.*?-->" "" .Content }}
+{{ $s = replaceRE "(?is)<(?:script|style)\\b[^>]*>.*?</(?:script|style)>" "" $s }}
+{{ range seq 6 }}{{ $s = replaceRE (printf "<h%d[^>]*>" .) (printf "\n\n%s " (strings.Repeat (add . 1) "#")) $s }}{{ end }}
+{{ $s = replaceRE "</(?:h[1-6]|p|ul|ol|blockquote)>" "\n\n" $s }}
+{{ $s = replaceRE "<li[^>]*>" "\n- " $s }}
+{{ $lines := slice }}{{ range split $s "\n" }}{{ $lines = $lines | append (. | plainify | htmlUnescape | strings.TrimSpace) }}{{ end }}
+{{ return (replaceRE "\\n{3,}" "\n\n" (delimit $lines "\n") | strings.TrimSpace) }}
