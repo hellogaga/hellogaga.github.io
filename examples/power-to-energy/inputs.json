@@ -1,0 +1,4 @@
+[
+  {"name": "power", "label": "Power", "unit": "kW", "min": 0, "max": 10, "step": 0.1, "default": 2},
+  {"name": "duration", "label": "Duration", "unit": "h", "min": 0, "max": 24, "step": 0.1, "default": 3}
+]
