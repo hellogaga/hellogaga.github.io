@@ -10,18 +10,32 @@
 - [x] Document authoring, review, publication and retired paths. Validate a clean build and test in a browser.
 - [x] Push the development branch and open [draft PR #4](https://github.com/hellogaga/hellogaga.github.io/pull/4) against main for owner review.
 
+## Research and publications
+
+- [x] Reconcile the supplied DOI records with publisher deposits, identify the editorial, and verify the owner-confirmed KTH doctoral thesis.
+- [x] Build the Research overview, six selected papers and complete static bibliography. Add local filtering, BibTeX and explicit cross-references by permanent ID.
+- [x] Generate publication JSON, ordered JSON-LD and AI discovery links from the canonical records. Integrate offline bibliography checks into the normal production validator.
+- [x] Record source checks, citation corrections, verified identities and the pending chapter in the [publication verification report](publications-verification.md).
+
 ## Owner content queue
 
 - Review the public biography and education. Supply shareable career entries, achievements and affiliations as desired.
-- Supply selected publication titles, ordered authors, year, venue, DOI or URL, and an approved summary. Confirm any additional profile identifiers.
+- Keep the Andaman Islands chapter in draft pending authorship evidence, as requested. Supply a Google Scholar or KTH DiVA person URL if available. Additional works and approved abstracts can be added individually.
 - Supply public project descriptions, technologies, status and source or documentation links. Select the first original insight and featured entries.
 - For Beyond Electrification, The Quality of Energy, and Energy Flexibility and Storage, supply or approve equations, datasets, units, ranges, limitations and validation cases before publication.
 - Review historical backlinks and approve any redirects with a genuinely equivalent destination. Review the draft PR and decide when to release.
 
 ## Validation record
 
-- A clean minified production build with Hugo Extended 0.155.3 completed with warnings treated as errors. The validator checked seven HTML files including the 404 page, six sitemap URLs, internal links and anchors, local assets, profile identity, discovery files, RSS, robots and the custom domain.
+- A clean minified production build with Hugo Extended 0.155.3 completed with warnings treated as errors. At the foundation milestone the validator checked seven HTML files including the 404 page, six sitemap URLs, internal links and anchors, local assets, profile identity, discovery files, RSS, robots and the custom domain.
 - Chromium exercised every main navigation link at six viewport widths between 320 and 1440 pixels. Search, keyboard focus, appearance persistence and core content with JavaScript disabled were checked. The public pages and example made only local HTTP requests during testing.
 - The lab example returned 6.0 kWh for 2 kW over 3 h, updated to 12.0 kWh at 4 kW, handled zero and invalid input, and reset to defaults. Blocking the chart library or the model module left the static methodology readable. The normal browser run produced no console errors or failed requests.
 - axe-core 4.10.3 reported zero violations for its WCAG 2 A/AA and 2.1 A/AA rules on the six public pages, the example and the open search dialog, tested in light desktop and dark mobile views.
 - Temporary content outside the repository exercised Article, ScholarlyArticle, SoftwareSourceCode and ordinary project records. Tests checked multi-author metadata, exports, breadcrumbs and the exclusion of draft, future and expired entries, internal front matter and source comments.
+
+## Research validation record
+
+- The clean production build and offline validator checked 31 HTML files, 30 sitemap URLs and 23 publications. Checks covered unique identifiers, ordered credits, category and year order, static citations, selections and matching JSON-LD.
+- At 320, 375 and 1366 pixels, Chromium checked the Research overview, complete bibliography and a publication detail with BibTeX expanded. Axe-core 4.10.3 returned zero violations under its WCAG 2 A/AA and 2.1 A/AA rules on these three pages in dark mobile and light desktop views.
+- Chromium exercised first-author and selected filters, type, topic, year, multiple search terms, accented names, combined filters, reset, no results and copying by keyboard. With JavaScript disabled, all 23 works, their external title links, native citation disclosures and the six selected papers were accessible.
+- A temporary content build exercised explicit references from an Insight, rejected missing and draft IDs, and confirmed that changing a selection updated the overview. The draft chapter was absent from the production bibliography, discovery feeds and sitemap.

@@ -11,7 +11,7 @@ hugo version
 hugo server
 ```
 
-Open [the local homepage](http://localhost:1313/). Add `-D` when reviewing draft content. Use a second server to inspect the isolated Energy Lab example.
+Open the [local homepage](http://localhost:1313/), [Research overview](http://localhost:1313/research/) or [complete bibliography](http://localhost:1313/research/publications/). Add `-D` when reviewing draft content. Use a second server to inspect the isolated Energy Lab example.
 
 ```sh
 hugo server --environment lab-preview -D --port 1314
@@ -26,7 +26,7 @@ hugo --gc --minify --cleanDestinationDir --panicOnWarning
 python scripts/validate.py public
 ```
 
-The validator uses Python 3.9+ and its standard library. Run it against a production build. It checks generated pages, internal targets and fragments, asset references, JSON-LD, discovery endpoints, conditional Plotly loading and the custom domain. Test affected pages in a browser with a small viewport, keyboard navigation, both appearances and JavaScript disabled.
+The validator uses Python 3.9+ and its standard library. Run it against a production build. It checks generated pages, internal targets and fragments, assets, JSON-LD, discovery endpoints, conditional Plotly loading and the custom domain. Bibliography checks cover unique DOIs, citation IDs, ordered credits, selected records and agreement between static HTML, JSON and JSON-LD. Test affected pages in a browser with a small viewport, keyboard navigation, both appearances and JavaScript disabled.
 
 ## Editing the site
 
@@ -40,7 +40,7 @@ The validator uses Python 3.9+ and its standard library. Run it against a produc
 | `examples/power-to-energy/` | Draft-only reference experiment, mounted by the lab preview configuration |
 | `themes/blowfish/` | Vendored theme, including the appearance switcher, icons, Markdown hooks and Fuse search library |
 
-Start an entry with `hugo new content insights/my-topic/index.md`, `hugo new content research/paper-slug/index.md` or `hugo new content projects/project-slug/index.md`. Fill the draft with verified, publicly shareable material and obtain the owner’s approval before publishing. The [architecture guide](docs/architecture.md) describes the record fields, exports and Energy Lab contract.
+Start an entry with `hugo new content insights/my-topic/index.md`, `hugo new content --kind research research/publications/paper-slug.md` or `hugo new content projects/project-slug/index.md`. Fill the draft with verified, publicly shareable material and obtain the owner’s approval before publishing. The [architecture guide](docs/architecture.md) describes publication fields, explicit related citations, exports and the Energy Lab contract. The [verification report](docs/publications-verification.md) records bibliographic sources and pending authorship.
 
 ## Review and release
 

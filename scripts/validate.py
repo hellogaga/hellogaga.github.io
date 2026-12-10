@@ -8,6 +8,8 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
+from validate_publications import validate_publications
+
 SECTIONS = ("about", "insights", "lab", "research", "projects")
 
 
@@ -15,6 +17,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids = set()
+        self.citations = []
         self.links = []
         self.graph = []
         self.metadata = {}
@@ -29,6 +32,8 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if tag == "li" and "citation" in attrs.get("class", "").split():
+            self.citations.append(attrs["id"])
         for attr in ("href", "src", "data-index", "data-model", "data-chart"):
             if attrs.get(attr):
                 self.links.append(attrs[attr])
@@ -127,7 +132,9 @@ def validate(root):
         records = read_json(name)
         check(isinstance(records, list), f"{name} must be a JSON array")
         for record in records:
-            check(record["url"] in urls, f"{name} contains an unlisted record")
+            check(record.get("record_url", record["url"]) in urls, f"{name} contains an unlisted record")
+    publications = read_json("publications.json")
+    validate_publications(publications, pages, profile, check)
     for name in ("llms.txt", "llms-full.txt"):
         for ref in re.findall(r"\]\(([^)]+)\)", read(name)):
             verify_link(name, ref)
@@ -141,7 +148,7 @@ def validate(root):
                   or "power-to-energy/" in name for name in files), "Legacy or development files in build")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Validated {len(pages)} HTML pages, {len(urls)} sitemap URLs, internal links, assets, JSON-LD and discovery feeds.")
+    print(f"Validated {len(pages)} HTML pages, {len(urls)} sitemap URLs, {len(publications)} publications, internal links, assets, JSON-LD and discovery feeds.")
 
 
 if __name__ == "__main__":
