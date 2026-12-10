@@ -20,9 +20,10 @@ defaults:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.157.0
+      HUGO_VERSION: 0.155.3
     steps:
       - name: Install Hugo CLI
         run: |
