@@ -58,7 +58,7 @@ button { cursor: pointer; }
 .dark-only, .dark .light-only { display: none; }
 .dark .dark-only { display: inline; }
 .hero { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(26px, 5vw, 76px); align-items: center; padding: clamp(52px, 6vw, 92px) 0; }
-.eyebrow, .system-plate figcaption { color: var(--teal); font: 650 .72rem/1.5 "DM Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow { color: var(--teal); font: 650 .72rem/1.5 "DM Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .eyebrow { display: flex; gap: 10px; align-items: center; }
 .rule { width: 22px; height: 2px; background: var(--teal); }
 h1 { font-size: clamp(3rem, 5vw, 5.2rem); line-height: 1.06; letter-spacing: -.065em; font-weight: 590; }
@@ -75,14 +75,8 @@ h1 { font-size: clamp(3rem, 5vw, 5.2rem); line-height: 1.06; letter-spacing: -.0
 .profile-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; }
 .profile-links a { display: inline-flex; gap: 7px; align-items: center; color: var(--muted); font-weight: 530; font-size: .83rem; text-decoration: none; }
 .profile-links a:hover { color: var(--teal); text-decoration: underline; }
-.system-plate { background: #19333e; color: #d5e6e2; overflow: hidden; border: 1px solid #34515a; border-radius: 8px; }
-.system-plate figcaption { padding: 18px 22px 14px; display: flex; align-items: center; gap: 9px; color: #e4eee8; font-size: .68rem; border-bottom: 1px solid #37505b; }
-.plate-dot { width: 7px; height: 7px; border-radius: 50%; background: #95d5bb; }
-.system-drawing { display: block; width: 100%; height: auto; }
-.legend { display: flex; gap: 22px; padding: 12px 22px; border-top: 1px solid #37505b; color: #d7e5df; font-size: .73rem; }
-.legend span { display: flex; align-items: center; gap: 8px; }
-.legend i { width: 20px; height: 0; border-top: 2px solid #7ee2c8; }
-.legend span + span i { border-top: 2px dashed #f1bc86; }
+.system-figure { display: block; min-width: 0; border-radius: 8px; cursor: zoom-in; }
+.system-figure img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .home-block { padding: 34px 0 40px; border-top: 1px solid var(--line); }
 h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); line-height: 1.2; letter-spacing: -.045em; font-weight: 610; }
 .home-block h2 { margin-bottom: 22px; }
@@ -138,7 +132,7 @@ dialog [role=status] { margin-top: 10px; }
   .hero { grid-template-columns: 1fr; gap: 30px; padding: 36px 0; }
   .hero h1 { font-size: clamp(3.2rem, 10vw, 4.6rem); }
   .intro { max-width: 50ch; }
-  .system-plate { max-width: 550px; width: 100%; }
+  .system-figure { max-width: 550px; width: 100%; }
   .feature-grid { grid-template-columns: 1fr; }
   .feature { gap: 14px; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 8px; }

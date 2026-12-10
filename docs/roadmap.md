@@ -12,7 +12,7 @@
 
 ## Owner content queue
 
-- Review the public biography, existing contact address, education and profile links. Supply shareable career entries, achievements and affiliations as desired.
+- Review the public biography and education. Supply shareable career entries, achievements and affiliations as desired.
 - Supply selected publication titles, ordered authors, year, venue, DOI or URL, and an approved summary. Confirm any additional profile identifiers.
 - Supply public project descriptions, technologies, status and source or documentation links. Select the first original insight and featured entries.
 - For Beyond Electrification, The Quality of Energy, and Energy Flexibility and Storage, supply or approve equations, datasets, units, ranges, limitations and validation cases before publication.
