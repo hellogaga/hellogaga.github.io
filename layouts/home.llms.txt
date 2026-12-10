@@ -1,0 +1,18 @@
+# {{ site.Title }}
+
+> {{ site.Data.profile.role }}. {{ site.Data.profile.introduction }}
+
+## Authoritative pages
+{{ range site.Menus.main }}
+- [{{ .Name }}]({{ .Page.Permalink }}) — {{ .Page.Description }}
+{{- end }}
+
+## Machine-readable resources
+
+- [Public profile]({{ "profile.json" | absURL }})
+- [Selected publications]({{ "publications.json" | absURL }})
+- [Public projects]({{ "projects.json" | absURL }})
+- [Energy Lab catalogue]({{ "lab/index.json" | absURL }})
+- [Selected content in Markdown]({{ "llms-full.txt" | absURL }})
+- [RSS]({{ "index.xml" | absURL }})
+- [Sitemap]({{ "sitemap.xml" | absURL }})

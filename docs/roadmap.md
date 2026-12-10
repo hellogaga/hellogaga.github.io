@@ -3,9 +3,9 @@
 ## Foundation
 
 - [x] Inspect branches, Pages configuration, theme, content, templates and toolchain. The archive and main share the pre-redesign revision. Production uses the custom domain and the Pages workflow.
-- [ ] Align Hugo with the vendored theme and retire legacy generators, posts, assets and templates on the redesign branch.
-- [ ] Build the accessible homepage, navigation and five sections using verified profile data.
-- [ ] Generate structured records, feeds, identity metadata and curated text exports.
+- [x] Align Hugo with the vendored theme and retire legacy generators, posts, assets and templates on the redesign branch.
+- [x] Build the accessible homepage, navigation and five sections using verified profile data.
+- [x] Generate structured records, feeds, identity metadata and curated text exports.
 - [ ] Build and exercise the browser-only experiment infrastructure with a draft development example.
 - [ ] Document authoring, review, publication and retired paths. Validate a clean build and test in a browser.
 - [ ] Push the development branch and open a draft PR for owner review.

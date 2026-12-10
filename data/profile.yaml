@@ -1,0 +1,37 @@
+name: Yang Zhang
+credential: PhD
+role: Energy Specialist and Data Scientist
+tagline: Building smarter energy systems.
+introduction: Exploring how energy systems, mathematical optimisation and data can inform decisions about heat and power.
+biography: I work at the intersection of energy engineering and data science. My interests range from distributed renewable generation and district heating to the ways markets reward flexibility. I use this space to explore how modelling and data can help us understand those connections.
+expertise:
+  - title: Integrated energy systems
+    description: Connecting electricity, district heating and distributed renewable resources.
+  - title: Energy markets and flexibility
+    description: Understanding how demand, storage and prices interact.
+  - title: Mathematical optimisation
+    description: Modelling decisions under physical and economic constraints.
+  - title: Data science and AI
+    description: Using Python, data analysis and machine learning to study energy systems.
+experience:
+  - Data analytics leadership in the energy sector.
+education:
+  - degree: PhD
+    institution: KTH Royal Institute of Technology
+    period: March 2015 – June 2019
+  - degree: Bachelor’s and master’s degrees
+    institution: North China Electric Power University
+    period: June 2008 – March 2015
+achievements: []
+affiliations: []
+email: zy910304@gmail.com
+profiles:
+  - name: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/yangzhangenergy
+  - name: GitHub
+    icon: github
+    url: https://github.com/hellogaga
+  - name: Medium
+    icon: medium
+    url: https://medium.com/@hellogaga

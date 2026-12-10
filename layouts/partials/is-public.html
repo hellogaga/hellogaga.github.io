@@ -1,0 +1,3 @@
+{{/* Keep discovery outputs public even when Hugo previews drafts, future or expired work. */}}
+{{ $visible := and (not .Draft) (not (.PublishDate.After now)) (or .ExpiryDate.IsZero (.ExpiryDate.After now)) }}
+{{ return (and $visible (or .IsHome (in (slice "about" "insights" "lab" "research" "projects") .Section))) }}

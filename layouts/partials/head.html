@@ -1,0 +1,41 @@
+<meta charset="utf-8">
+<noscript><style>.tools { display: none; }</style></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f4">
+{{ $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+{{ $description := .Description | default site.Data.profile.introduction }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ site.Data.profile.name }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}">
+<meta property="og:site_name" content="{{ site.Params.brand }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond (and .IsPage (eq .Section "insights")) "article" "website" }}">
+<meta property="og:locale" content="en_GB">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<meta property="og:image" content="{{ "android-chrome-512x512.png" | absURL }}">
+<meta property="og:image:alt" content="Zexergy brand mark">
+<meta name="twitter:image" content="{{ "android-chrome-512x512.png" | absURL }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{ if and (ne .Kind "404") (partial "is-public.html" .) }}
+  {{ partial "schema.html" . }}
+{{ else }}
+  <meta name="robots" content="noindex">
+{{ end }}
+{{ with resources.Get "css/custom.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+{{ with resources.Get "js/appearance.js" | resources.ExecuteAsTemplate "js/appearance.js" . | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ if site.Params.enableSearch }}
+  {{ $search := slice (resources.Get "lib/fuse/fuse.min.js") (resources.Get "js/site-search.js") | resources.Concat "js/search-bundle.js" | minify | fingerprint }}
+  <script defer src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
+{{ end }}

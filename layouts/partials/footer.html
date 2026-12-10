@@ -1,0 +1,7 @@
+<footer class="footer"><div class="shell footer-inner">
+  <span>© {{ now.Year }} {{ site.Data.profile.name }}</span>
+  <nav aria-label="Footer"><a href="{{ (site.GetPage "/about").RelPermalink }}#contact">Contact</a>
+    {{ range site.Data.profile.profiles }}<a href="{{ .url }}" rel="me">{{ .name }}</a>{{ end }}
+    <a href="{{ "index.xml" | relURL }}">RSS</a><a href="{{ "llms.txt" | relURL }}">AI index</a>
+  </nav>
+</div></footer>

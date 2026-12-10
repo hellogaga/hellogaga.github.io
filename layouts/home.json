@@ -1,0 +1,7 @@
+{{ $index := slice }}
+{{ range partialCached "public-pages.html" site }}
+  {{ $content := .Plain }}
+  {{ if eq .Section "about" }}{{ $p := site.Data.profile }}{{ $content = printf "%s %s %s %s" $p.name $p.role $p.biography (delimit (index (partialCached "person.html" site) "knowsAbout") " ") }}{{ end }}
+  {{ $index = $index | append (dict "title" .Title "description" (.Description | default site.Data.profile.introduction) "url" .RelPermalink "content" $content) }}
+{{ end }}
+{{ $index | jsonify }}

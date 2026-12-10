@@ -1,0 +1,7 @@
+{{/* Export public fields explicitly. Internal front matter must never pass through wholesale. */}}
+{{ $record := dict "title" .Title "description" .Description "url" .Permalink }}
+{{ $fields := slice }}
+{{ if eq .Section "research" }}{{ $fields = slice "authors" "year" "journal" "doi" "publicationURL" }}
+{{ else if eq .Section "projects" }}{{ $fields = slice "record" "technologies" "status" "sourceURL" "documentationURL" }}{{ end }}
+{{ range $fields }}{{ $key := . }}{{ with index $.Params (lower $key) }}{{ $record = merge $record (dict $key .) }}{{ end }}{{ end }}
+{{ return $record }}

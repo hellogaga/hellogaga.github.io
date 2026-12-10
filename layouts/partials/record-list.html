@@ -1,0 +1,5 @@
+{{ $records := slice }}
+{{ range partialCached "public-pages.html" site }}{{ if and .IsPage (eq .Section $) }}
+  {{ if or (ne $ "research") (eq .Params.record "publication") }}{{ $records = $records | append (partial "record.html" .) }}{{ end }}
+{{ end }}{{ end }}
+{{ return $records }}

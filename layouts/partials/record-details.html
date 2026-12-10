@@ -1,0 +1,13 @@
+{{ $r := partial "record.html" . }}
+{{ if or (eq .Section "research") (eq .Section "projects") }}
+<dl class="record-details">
+  {{ with $r.authors }}<dt>Authors</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+  {{ with $r.year }}<dt>Year</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with $r.journal }}<dt>Venue</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with $r.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
+  {{ with $r.publicationURL }}<dt>Publication</dt><dd><a href="{{ . }}">Publisher’s record</a></dd>{{ end }}
+  {{ with $r.technologies }}<dt>Technologies</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+  {{ with $r.status }}<dt>Status</dt><dd>{{ . }}</dd>{{ end }}
+  {{ with $r.sourceURL }}<dt>Source</dt><dd><a href="{{ . }}">Source repository</a></dd>{{ end }}
+  {{ with $r.documentationURL }}<dt>Documentation</dt><dd><a href="{{ . }}">Project documentation</a></dd>{{ end }}
+</dl>{{ end }}

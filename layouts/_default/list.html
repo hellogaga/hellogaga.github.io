@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<section class="reading">
+  <header class="page-head"><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p></header>
+  {{ .Content }}
+  {{ $entries := .RegularPages.ByWeight }}
+  {{ if eq .Section "research" }}
+    {{ with where $entries "Params.record" "ne" "publication" }}<h2>Research notes</h2>
+      <ul class="entries">{{ range . }}{{ partial "entry.html" . }}{{ end }}</ul>
+    {{ end }}
+    {{ $entries = where $entries "Params.record" "publication" }}
+    <h2>Selected publications</h2>
+  {{ end }}
+  {{ if eq .Section "lab" }}<h2>Experiments</h2>{{ end }}
+  {{ with $entries }}<ul class="entries">{{ range . }}{{ partial "entry.html" . }}{{ end }}</ul>
+  {{ else }}{{ with .Params.empty }}<p class="empty-note">{{ . }}</p>{{ end }}{{ end }}
+</section>{{ end }}

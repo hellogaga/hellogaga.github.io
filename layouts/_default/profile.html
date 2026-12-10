@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $p := site.Data.profile }}
+{{ partial "breadcrumbs.html" . }}
+<article class="reading" id="person">
+  <header class="page-head"><p class="eyebrow">About</p><h1>{{ $p.name }}, {{ $p.credential }}</h1><p class="lead">{{ $p.role }}</p></header>
+  <p class="bio">{{ $p.biography }}</p>
+  {{ .Content }}
+  <h2>Areas of expertise</h2><dl>{{ range $p.expertise }}<dt>{{ .title }}</dt><dd>{{ .description }}</dd>{{ end }}</dl>
+  {{ with $p.experience }}<h2>Experience</h2>{{ range . }}<p>{{ . }}</p>{{ end }}{{ end }}
+  <h2>Education</h2><dl>{{ range $p.education }}<dt>{{ .degree }}</dt><dd>{{ .institution }}<br><small>{{ .period }}</small></dd>{{ end }}</dl>
+  {{ with $p.achievements }}<h2>Selected achievements</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{ with $p.affiliations }}<h2>Professional affiliations</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  <h2 id="contact">Contact</h2><p><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>{{ partial "profiles.html" . }}
+</article>{{ end }}

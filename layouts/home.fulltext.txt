@@ -1,0 +1,30 @@
+{{- $p := site.Data.profile -}}
+# {{ site.Title }}
+
+## {{ $p.name }}, {{ $p.credential }}
+
+{{ $p.role }}
+
+{{ $p.biography }}
+
+[Professional profile]({{ (site.GetPage "/about").Permalink }})
+
+### Areas of expertise
+{{ range $p.expertise }}
+- **{{ .title }}** — {{ .description }}
+{{- end }}
+
+### Education
+{{ range $p.education }}
+- {{ .degree }}, {{ .institution }} ({{ .period }})
+{{- end }}
+{{ range partialCached "public-pages.html" site }}{{ if .Params.fullText }}
+
+## {{ .Title }}
+
+[Canonical page]({{ .Permalink }})
+
+{{ .Description }}
+
+{{ partial "public-markdown.html" . }}
+{{ end }}{{ end }}

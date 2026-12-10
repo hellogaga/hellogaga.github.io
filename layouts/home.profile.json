@@ -1,0 +1,1 @@
+{{ merge (dict "@context" "https://schema.org") (partialCached "person.html" site) | jsonify }}

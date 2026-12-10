@@ -1,0 +1,3 @@
+<div class="profile-links">{{ range site.Data.profile.profiles }}
+  <a href="{{ .url }}" rel="me"><span aria-hidden="true">{{ partial "icon.html" .icon }}</span>{{ .name }}</a>
+{{ end }}</div>

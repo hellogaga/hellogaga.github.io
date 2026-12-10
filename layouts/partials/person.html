@@ -1,0 +1,6 @@
+{{ $p := site.Data.profile }}
+{{ $url := (site.GetPage "/about").Permalink }}
+{{ $profiles := slice }}{{ range $p.profiles }}{{ $profiles = $profiles | append .url }}{{ end }}
+{{ $skills := slice }}{{ range $p.expertise }}{{ $skills = $skills | append .title }}{{ end }}
+{{ $schools := slice }}{{ range $p.education }}{{ $schools = $schools | append (dict "@type" "CollegeOrUniversity" "name" .institution) }}{{ end }}
+{{ return (dict "@id" (print $url "#person") "@type" "Person" "name" $p.name "honorificSuffix" $p.credential "jobTitle" $p.role "url" $url "description" $p.biography "knowsAbout" $skills "alumniOf" $schools "sameAs" $profiles "email" $p.email) }}
