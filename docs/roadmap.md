@@ -8,7 +8,7 @@
 - [x] Generate structured records, feeds, identity metadata and curated text exports.
 - [x] Build and exercise the browser-only experiment infrastructure with a draft development example.
 - [x] Document authoring, review, publication and retired paths. Validate a clean build and test in a browser.
-- [ ] Push the development branch and open a draft PR for owner review.
+- [x] Push the development branch and open [draft PR #4](https://github.com/hellogaga/hellogaga.github.io/pull/4) against main for owner review.
 
 ## Owner content queue
 
