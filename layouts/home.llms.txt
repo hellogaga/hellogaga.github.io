@@ -7,10 +7,12 @@
 - [{{ .Name }}]({{ .Page.Permalink }}) — {{ .Page.Description }}
 {{- end }}
 
+- [Complete academic publication list]({{ (site.GetPage "/research/publications").Permalink }})
+
 ## Machine-readable resources
 
 - [Public profile]({{ "profile.json" | absURL }})
-- [Selected publications]({{ "publications.json" | absURL }})
+- [Publication database]({{ "publications.json" | absURL }})
 - [Public projects]({{ "projects.json" | absURL }})
 - [Energy Lab catalogue]({{ "lab/index.json" | absURL }})
 - [Selected content in Markdown]({{ "llms-full.txt" | absURL }})

@@ -1,0 +1,9 @@
+{{ with .Params.related_publications }}
+  {{ $records := partialCached "record-list.html" "research" "research" }}
+  <section><h2>Related publications</h2><ul class="citations">
+    {{ range uniq . }}
+      {{ $id := . }}{{ with where $records "id" $id }}{{ partial "publication/citation.html" (index . 0) }}
+      {{ else }}{{ errorf "Unknown or unpublished related publication %q on %s" $id $.Path }}{{ end }}
+    {{ end }}
+  </ul></section>
+{{ end }}

@@ -1,0 +1,17 @@
+{{/* The filename is the permanent citation ID. Hugo reserves type and url for routing. */}}
+{{ $p := .Params }}
+{{ $credit := $p.owner_credit | default site.Data.profile.name }}
+{{ $role := $p.contributor_role | default "author" }}
+{{ $url := $p.publicationURL }}
+{{ with $p.doi }}{{ $url = printf "https://doi.org/%s" . }}{{ end }}
+{{ $record := dict
+  "id" .File.ContentBaseName "title" .Title "authors" $p.authors
+  "year" $p.year "type" ($p.publication_type | default "journal") "venue" ($p.venue | default $p.journal)
+  "url" $url "record_url" .Permalink "selected" ($p.selected | default false)
+  "first_author" (and (gt (len ($p.authors | default slice)) 0) (eq $role "author") (eq (index $p.authors 0) $credit))
+  "topics" ($p.topics | default slice) "open_access" (index $p "open_access") }}
+{{ range slice "volume" "issue" "pages" "article_number" "doi" "isbn" "urn" "publisher" "owner_credit" "credit_note" "contributor_role" }}
+  {{ $key := . }}{{ with index $p $key }}{{ $record = merge $record (dict $key .) }}{{ end }}
+{{ end }}
+{{ with .Description }}{{ $record = merge $record (dict "description" .) }}{{ end }}
+{{ return $record }}

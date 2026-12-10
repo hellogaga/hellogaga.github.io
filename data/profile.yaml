@@ -32,3 +32,10 @@ profiles:
   - name: GitHub
     icon: github
     url: https://github.com/hellogaga
+academic_profiles:
+  - name: ORCID
+    url: https://orcid.org/0000-0001-8271-7512
+  - name: ResearchGate
+    url: https://www.researchgate.net/profile/Yang-Zhang-115
+  - name: Scopus
+    url: https://www.scopus.com/authid/detail.uri?authorId=57191834637

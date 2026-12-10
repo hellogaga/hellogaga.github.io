@@ -1,0 +1,10 @@
+- id: journal
+  label: Journal articles
+- id: book_chapter
+  label: Book chapters
+- id: conference
+  label: Conference papers
+- id: editorial
+  label: Editorial and other academic contributions
+- id: thesis
+  label: Doctoral thesis

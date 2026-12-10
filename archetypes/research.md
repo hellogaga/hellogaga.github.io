@@ -2,10 +2,11 @@
 title: '{{ replace .File.ContentBaseName "-" " " | title }}'
 draft: true
 record: publication
-description: ''
+publication_type: journal
 authors: []
 year:
-journal: ''
+venue: ''
 doi: ''
-publicationURL: ''
+selected: false
+topics: []
 ---

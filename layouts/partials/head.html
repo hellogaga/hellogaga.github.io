@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f8f4">
 {{ $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
-{{ $description := .Description | default site.Data.profile.introduction }}
+{{ $description := partial "page-description.html" . }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <meta name="author" content="{{ site.Data.profile.name }}">
@@ -40,3 +40,6 @@
   <script defer src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
 {{ end }}
 {{ if .HasShortcode "experiment" }}{{ partial "experiment-scripts.html" . }}{{ end }}
+{{ if or (eq .Section "research") .Params.related_publications }}
+  {{ with resources.Get "js/publications.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{ end }}

@@ -1,0 +1,5 @@
+{{- $credit := .owner_credit | default site.Data.profile.name -}}
+{{- range $index, $name := .authors -}}
+  {{- if $index }}, {{ end -}}
+  {{- if eq $name $credit }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end -}}
+{{- end -}}

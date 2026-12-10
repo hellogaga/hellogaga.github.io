@@ -1,0 +1,21 @@
+{{ $kind := index (dict "journal" "ScholarlyArticle" "conference" "ScholarlyArticle" "book_chapter" "Chapter" "editorial" "CreativeWork" "thesis" "Thesis") .type }}
+{{ $venueType := index (dict "journal" "Periodical" "conference" "Periodical" "book_chapter" "Book" "editorial" "Periodical" "thesis" "CollegeOrUniversity") .type }}
+{{ $people := slice }}{{ $credit := .owner_credit | default site.Data.profile.name }}
+{{ range .authors }}
+  {{ $person := dict "@type" "Person" "name" . }}
+  {{ if eq . $credit }}{{ $person = dict "@id" (index (partialCached "person.html" site) "@id") "@type" "Person" "name" site.Data.profile.name }}{{ end }}
+  {{ $people = $people | append $person }}
+{{ end }}
+{{ $venue := dict "@type" $venueType "name" .venue }}
+{{ $node := dict "@type" $kind "@id" (print .record_url "#work") "name" .title "url" .url "datePublished" (string .year) "keywords" .topics (.contributor_role | default "author") $people }}
+{{ if eq .type "thesis" }}{{ $node = merge $node (dict "sourceOrganization" $venue "inSupportOf" "PhD") }}
+{{ else }}
+  {{ with .volume }}{{ $venue = dict "@type" "PublicationVolume" "volumeNumber" . "isPartOf" $venue }}{{ end }}
+  {{ with .issue }}{{ $venue = dict "@type" "PublicationIssue" "issueNumber" . "isPartOf" $venue }}{{ end }}
+  {{ $node = merge $node (dict "isPartOf" $venue) }}
+{{ end }}
+{{ with .pages }}{{ $node = merge $node (dict "pagination" .) }}{{ end }}
+{{ $ids := slice }}{{ range slice "doi" "article_number" "isbn" "urn" }}{{ $key := . }}{{ with index $ $key }}{{ $ids = $ids | append (dict "@type" "PropertyValue" "propertyID" $key "value" .) }}{{ end }}{{ end }}
+{{ with $ids }}{{ $node = merge $node (dict "identifier" .) }}{{ end }}
+{{ if ne .open_access nil }}{{ $node = merge $node (dict "isAccessibleForFree" .open_access) }}{{ end }}
+{{ return $node }}

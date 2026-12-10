@@ -1,0 +1,12 @@
+<li id="{{ .id }}" class="citation" data-year="{{ .year }}" data-selected="{{ .selected }}" data-first="{{ .first_author }}">
+  <a class="citation-title" href="{{ .url }}">{{ .title }}</a>
+  <div class="byline">{{ if eq .contributor_role "editor" }}Editors · {{ end }}{{ partial "publication/byline.html" . }}</div>
+  <div class="imprint">{{ partial "publication/imprint.html" . }}</div>
+  {{ with .credit_note }}<p class="credit-note">{{ . }}</p>{{ end }}
+  <div class="citation-tools">
+    {{ with .doi }}<a href="{{ $.url }}">DOI <span>{{ . }}</span></a>{{ else }}<a href="{{ .url }}">Institutional record</a>{{ end }}
+    <a href="{{ .record_url }}">Record</a>
+    <details><summary>BibTeX</summary><pre><code>{{ partial "publication/bibtex.html" . }}</code></pre><button type="button" class="text-link" data-copy-citation hidden>Copy BibTeX</button></details>
+  </div>
+  <ul class="topic-list" aria-label="Research topics">{{ range .topics }}<li>{{ . }}</li>{{ end }}</ul>
+</li>

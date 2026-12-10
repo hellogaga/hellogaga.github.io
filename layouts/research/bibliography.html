@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+{{ $records := partialCached "record-list.html" "research" "research" }}
+<section class="reading research-page" data-publications>
+  <header class="page-head"><h1>{{ .Title }}</h1>
+    <p class="lead">{{ len $records }} publications · {{ len (where $records "first_author" true) }} first-author works</p>
+  </header>
+  {{ $topics := slice }}{{ $years := slice }}{{ range $records }}{{ $topics = $topics | append .topics }}{{ $years = $years | append .year }}{{ end }}
+  <form class="publication-filters" hidden>
+    <label>Search publications<input name="query" type="search" placeholder="Title, author, venue or topic"></label>
+    <label>Selection<select name="selection"><option value="">All publications</option><option value="selected">Selected publications</option><option value="first">First-author publications</option></select></label>
+    <label>Publication type<select name="type"><option value="">All types</option>{{ range site.Data.publication_types }}{{ if where $records "type" .id }}<option value="{{ .id }}">{{ .label }}</option>{{ end }}{{ end }}</select></label>
+    <label>Research topic<select name="topic"><option value="">All topics</option>{{ range sort (uniq $topics) }}<option>{{ . }}</option>{{ end }}</select></label>
+    <label>Year<select name="year"><option value="">All years</option>{{ range sort (uniq $years) "value" "desc" }}<option>{{ . }}</option>{{ end }}</select></label>
+    <button class="text-link" type="reset">Clear filters</button>
+  </form>
+  <p role="status" class="filter-status"></p>
+  {{ range site.Data.publication_types }}
+    {{ $kind := . }}{{ with where $records "type" .id }}
+      <section data-kind="{{ $kind.id }}"><h2>{{ $kind.label }} <small>({{ len . }})</small></h2>
+        <ul class="citations">{{ range . }}{{ partial "publication/citation.html" . }}{{ end }}</ul>
+      </section>
+    {{ end }}
+  {{ end }}
+</section>{{ end }}

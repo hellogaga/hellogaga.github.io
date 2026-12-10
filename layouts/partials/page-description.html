@@ -1,0 +1,6 @@
+{{ $description := .Description }}
+{{ if and (not $description) (eq .Params.record "publication") }}
+  {{ $prefix := cond (eq .Params.contributor_role "editor") "Edited by " "" }}
+  {{ $description = printf "%s%s (%v). %s." $prefix (delimit (.Params.authors | default slice) ", ") .Params.year (.Params.venue | default .Params.journal) }}
+{{ end }}
+{{ return ($description | default site.Data.profile.introduction) }}
