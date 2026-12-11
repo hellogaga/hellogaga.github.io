@@ -1,20 +1,39 @@
 {{ $inputs := .Page.Resources.Get "inputs.json" }}
 {{ $model := .Page.Resources.Get "model.js" }}
 {{ $chart := .Page.Resources.Get "chart.js" }}
+{{ $reference := .Page.Resources.Get "reference.json" }}
+{{ $display := .Page.Resources.Get "display.json" }}
+{{ if ne (not $reference) (not $display) }}{{ errorf "%s needs both reference.json and display.json" .Position }}{{ end }}
 {{ if not (and $inputs $model $chart) }}{{ errorf "%s needs inputs.json, model.js and chart.js in its page bundle" .Position }}{{ else }}
-<div class="experiment" data-model="{{ $model.RelPermalink }}" data-chart="{{ $chart.RelPermalink }}">
+<div class="experiment{{ if $reference }} lab-interactive{{ end }}" data-model="{{ $model.RelPermalink }}" data-chart="{{ $chart.RelPermalink }}">
   <form hidden>
     <fieldset><legend>Model inputs</legend>
       {{ range $inputs | transform.Unmarshal }}
-        <label>{{ .label }} ({{ .unit }})
-          <input type="number" name="{{ .name }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step }}" value="{{ .default }}" required>
-          <small>{{ .min }}–{{ .max }} {{ .unit }}</small>
-        </label>
+        {{ $id := printf "experiment-%d-%s" $.Ordinal .name }}
+        {{ $label := .label }}{{ with .unit }}{{ $label = printf "%s (%s)" $label . }}{{ end }}
+        <div class="experiment-input">
+          <label for="{{ $id }}">{{ $label }}</label>
+          <div class="experiment-fields">
+            {{ if $reference }}<input type="range" data-slider="{{ .name }}" aria-label="{{ $label }}, slider" min="{{ .min }}" max="{{ .max }}" step="{{ .step }}" value="{{ .default }}">{{ end }}
+            <input id="{{ $id }}" type="number" name="{{ .name }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step }}" value="{{ .default }}" aria-describedby="{{ $id }}-limits" required>
+          </div>
+          <small id="{{ $id }}-limits">{{ .min }} to {{ .max }} {{ .unit }}{{ if $reference }} · step {{ .step }}{{ end }}</small>
+        </div>
       {{ end }}
-      <button class="text-link" type="reset">Reset to defaults</button>
     </fieldset>
+    <div class="experiment-actions">
+      <button class="text-link" type="reset">{{ if $reference }}Reset to Reference Case{{ else }}Reset to defaults{{ end }}</button>
+      {{ if $reference }}<button class="text-link" type="button" data-export disabled>Download scenario JSON</button>{{ end }}
+    </div>
   </form>
-  <p role="status">Interactive controls require JavaScript. The worked example above gives the reference result.</p>
-  <div class="experiment-chart" role="img" aria-label="Model results chart" hidden></div>
+  <p role="status"{{ if $reference }} hidden{{ end }}>{{ if not $reference }}Interactive controls require JavaScript. The worked example gives the reference result.{{ end }}</p>
+  {{ if and $reference $display }}
+    <div data-figures hidden></div>
+    {{ $data := $reference | transform.Unmarshal }}
+    {{ partial "experiment-results.html" (dict "result" $data.results "interpretation" $data.interpretation "display" ($display | transform.Unmarshal)) }}
+    <div data-supplement hidden></div>
+  {{ else }}
+    <div class="experiment-chart" role="img" aria-label="Model results chart" hidden></div>
+  {{ end }}
 </div>
 {{ end }}

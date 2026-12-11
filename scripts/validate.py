@@ -99,6 +99,8 @@ def validate(root):
             check(page.metadata.get("robots") != "noindex", f"{name} is excluded from discovery")
         has_plotly = any("/plotly-" in link for link in page.links)
         check(has_plotly == page.experiment, f"{name} has incorrect Plotly loading")
+        if page.experiment:
+            check(not any("googletagmanager.com" in link for link in page.links), f"{name} loads analytics")
 
     for name in files:
         if name.endswith(".css"):
@@ -133,6 +135,10 @@ def validate(root):
         check(isinstance(records, list), f"{name} must be a JSON array")
         for record in records:
             check(record.get("record_url", record["url"]) in urls, f"{name} contains an unlisted record")
+            if name == "lab/index.json":
+                for key in ("inputs_url", "reference_url"):
+                    if key in record:
+                        verify_link(name, record[key])
     publications = read_json("publications.json")
     validate_publications(publications, pages, profile, check)
     for name in ("llms.txt", "llms-full.txt"):

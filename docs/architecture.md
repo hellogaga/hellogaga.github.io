@@ -4,9 +4,11 @@
 
 Hugo Extended 0.155.3 builds the site without a package install or network requests. The site owns its page shell and visual system. Blowfish 2.98.0 supplies the appearance script, icons, Markdown render hooks and Fuse.js. Project templates take precedence over the vendored theme. The native search dialog requests its local index when opened. Text containers, colours and focus styles are in `assets/css/custom.css`. DM Sans is self-hosted with its SIL Open Font License. Hugo generates responsive WebP previews of the owner-supplied homepage infographic in `assets/images/integrated-energy-system.png`. The image links to the full-resolution original.
 
+The original wordmarks and square Z artwork are stored in `assets/images/brand-originals/`. The header uses cropped 320 × 88 WebP wordmarks from `assets/images/` and displays them at 160 × 44. The favicon, Apple touch and web manifest icons, and the default social image are sized copies of the square Z in `static/`. Hugo only publishes the optimised files used by the site.
+
 Edit identity fields in `data/profile.yaml`. The prior About page supplies the education periods and data analytics background. The contact address and professional links reflect the owner’s updates. The specification supplies the professional identity and positioning. Empty achievement and affiliation lists are omitted from the page. Store only approved public information in this file.
 
-Section introductions live in `content/*/_index.md`. Add entries as leaf bundles with a permanent descriptive slug and an `index.md`. Put `description` in front matter and the longer argument, sources or methodology in Markdown. Use a descriptive title and real publication date for original writing. The home page resolves `featured` and optional `selected` paths from `content/_index.md`. Use `selected` for curated published insights and projects. Unknown and unpublished targets are omitted.
+Section introductions live in `content/*/_index.md`. Add entries as leaf bundles with a permanent descriptive slug and an `index.md`. Put `description` in front matter and the longer argument, sources or methodology in Markdown. Use a descriptive title and real publication date for original writing. The home page resolves `featured` and optional `selected` paths from `content/_index.md`. Use `selected` for curated published insights and projects. Unknown and unpublished targets are omitted. Use `{{< companion "/lab/experiment-slug" "Experiment title" >}}` to link an essay and experiment that can be released independently. The shortcode renders the title as plain text when the destination is unavailable in the build.
 
 ## Records and discovery
 
@@ -16,7 +18,7 @@ Section introductions live in `content/*/_index.md`. Add entries as leaf bundles
 | `content/insights/<slug>/` | Title, description, date and body. Original essays receive Article JSON-LD. |
 | `content/research/publications/<id>.md` | One reviewed work per file. The overview, catalogue, local record, BibTeX, JSON-LD and `/publications.json` share its publication fields. |
 | `content/projects/<slug>/` | Title, description, `technologies`, `status`, optional `sourceURL` and `documentationURL`. Set `record: software` for SoftwareSourceCode or `record: project` for other case studies. Used by HTML and `/projects.json`. |
-| `content/lab/<slug>/` | Published experiments supply title, description and URL to `/lab/index.json`. The methodology and controls share a stable page. |
+| `content/lab/<slug>/` | Published experiments supply title, description, canonical URL and links to structured inputs and results in `/lab/index.json`. The methodology and controls share a stable page. |
 
 Collection exports are JSON arrays. New public fields must be explicitly mapped through `layouts/partials/record.html`. Page metadata connects the WebSite, Person and canonical page identifiers. About owns the stable `/about/#person` identifier. Breadcrumbs reflect the page hierarchy. The RSS feed includes original entries across the four work sections.
 
@@ -53,13 +55,15 @@ The shared citation partial rejects unknown or unpublished IDs at build time. Be
 
 For a new experiment, copy `examples/power-to-energy/` into `content/lab/<permanent-slug>/`. Keep `draft: true` through scientific and editorial review. The development example itself is mounted only by `config/lab-preview/module.toml`.
 
-1. Define the question, system boundary, assumptions, equations, units, limitations, sources and at least one reproducible reference calculation in Markdown. Add `{{< experiment >}}` beneath the explanation.
-2. Describe numeric controls in `inputs.json` using `name`, `label`, `unit`, `min`, `max`, `step` and `default`. The shortcode renders their accessible labels and ranges. Extend the interface for a new input type when a real model requires it.
-3. Export `calculate(values)` and `describe(result)` from `model.js`. Keep calculation separate from DOM and plotting. Select precision appropriate to the inputs and document any rounding.
-4. Export `figure(result, theme)` from `chart.js`. Return Plotly `data` and `layout` objects. Label axes, units and hover values. Use the supplied grid and accent colours. The shared controller updates the result, resets defaults, responds to appearance changes and reports invalid or unavailable results.
-5. Keep public input datasets beside the model as JSON or CSV. For a dataset-backed calculation, load and validate the data before enabling its controls. Check the worked case, limits and failure behaviour before requesting approval.
+1. Define the question, system boundary, assumptions, equations, units, limitations, sources and a reproducible reference calculation in Markdown. Add `{{< experiment >}}` near the top of the page, after the introduction.
+2. Describe numeric controls in `inputs.json` using `name`, `label`, `unit`, `min`, `max`, `step` and `default`. The shortcode pairs labelled sliders with numeric entry for experiments with structured reference results.
+3. Export `calculate(values)` and `describe(result)` from `model.js`. Keep calculation separate from the DOM and plotting. Preserve calculation precision and round only for display. Throw a `RangeError` with a clear message when inputs violate the scientific domain.
+4. Export `figures(result, theme)` from `chart.js`. Each figure has a title, an explanatory note and Plotly `data` and `layout` objects. Figures marked `supplementary` appear after the results. Label axes, units and hover values. The shared module resets defaults, responds to appearance changes and downloads the current scenario as local JSON. The original demonstration still uses a single `figure` export.
+5. Map result fields to labels, units and table rows in `display.json`. Generate `reference.json` from the default inputs with `node scripts/test-energy-lab.mjs --update-reference`. The test suite checks the committed reference output against the model. The same results table renders the default case in Hugo and updates in the browser. The source and JSON data are linked from each experiment.
 
-The full Plotly.js 2.35.3 distribution supports scatter plots and Sankey diagrams. Hugo emits the fingerprinted library, notices and shared module only for pages using the experiment shortcode. The package comes from `plotly.js-dist-min@2.35.3` on npm. Its MIT licence and bundled notices are in `assets/vendor/`. Test a dependency upgrade in the example, including browser requests with networking restricted to localhost. The example uses an illustrative constant load. The three proposed research models await approved scientific inputs.
+The full Plotly.js 2.35.3 distribution supports bar charts, scatter plots and Sankey diagrams. Hugo emits the fingerprinted library, notices and shared module only for pages using the experiment shortcode. The package comes from `plotly.js-dist-min@2.35.3` on npm. Its MIT licence and bundled notices are in `assets/vendor/`. Experiment pages omit analytics and use local assets. Published experiments appear in the Energy Lab list and catalogue, search, sitemap, RSS and AI indexes. Drafts appear in the local catalogue page with `hugo server -D` and are excluded from public discovery outputs. Use owner-approved publication dates when releasing them.
+
+The Beyond Electrification model compares planned thermal supply and required electrical capacity separately. Each Sankey shows source heat and electrical work entering the heat pump and indicates any grid shortfall. Not All Kilowatt-hours Are Equal uses the constant-temperature heat-transfer exergy formula. Both experiment pages describe their boundaries and limits alongside the reference cases.
 
 ## Retired addresses
 

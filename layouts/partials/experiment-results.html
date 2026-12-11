@@ -1,0 +1,24 @@
+{{ $result := .result }}
+<section class="experiment-results">
+  <h2 data-result-heading>Reference results</h2>
+  <p data-interpretation aria-live="polite" aria-atomic="true">{{ .interpretation }}</p>
+  <dl class="experiment-metrics">
+    {{ range .display.metrics }}
+      <div><dt>{{ .label }}</dt><dd>{{ partial "experiment-value.html" (dict "result" $result "key" .value) }} {{ .unit }}</dd></div>
+    {{ end }}
+  </dl>
+  {{ with .display.rows }}
+    <table class="experiment-table">
+      <caption>{{ $.display.caption }}</caption>
+      <thead><tr><th scope="col">Measure</th>{{ range $.display.columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
+      <tbody>{{ range . }}
+        <tr><th scope="row">{{ .label }}</th>{{ range .values }}<td>{{ partial "experiment-value.html" (dict "result" $result "key" .) }}</td>{{ end }}</tr>
+      {{ end }}</tbody>
+    </table>
+  {{ end }}
+  {{ with .display.notes }}
+    <dl class="experiment-notes">{{ range . }}
+      <div><dt>{{ .label }}</dt><dd>{{ partial "experiment-value.html" (dict "result" $result "key" .value) }} {{ .unit }}</dd></div>
+    {{ end }}</dl>
+  {{ end }}
+</section>

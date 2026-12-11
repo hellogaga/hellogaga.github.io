@@ -13,6 +13,8 @@ hugo server
 
 Open the [local homepage](http://localhost:1313/), [Research overview](http://localhost:1313/research/) or [complete bibliography](http://localhost:1313/research/publications/). Add `-D` when reviewing draft content. Use a second server to inspect the isolated Energy Lab example.
 
+With `hugo server -D`, open [Beyond Electrification](http://localhost:1313/lab/beyond-electrification/) or [Not All Kilowatt-hours Are Equal](http://localhost:1313/lab/energy-and-exergy/).
+
 ```sh
 hugo server --environment lab-preview -D --port 1314
 ```
@@ -24,9 +26,10 @@ Open [the development example](http://localhost:1314/lab/power-to-energy/). Stop
 ```sh
 hugo --gc --minify --cleanDestinationDir --panicOnWarning
 python scripts/validate.py public
+node --test scripts/test-energy-lab.mjs
 ```
 
-The validator uses Python 3.9+ and its standard library. Run it against a production build. It checks generated pages, internal targets and fragments, assets, JSON-LD, discovery endpoints, conditional Plotly loading and the custom domain. Bibliography checks cover unique DOIs, citation IDs, ordered credits, selected records and agreement between static HTML, JSON and JSON-LD. Test affected pages in a browser with a small viewport, keyboard navigation, both appearances and JavaScript disabled.
+The validator uses Python 3.9+ and its standard library. Run it against a production build. It checks generated pages, internal targets and fragments, assets, JSON-LD, discovery endpoints, conditional Plotly loading and the custom domain. Bibliography checks cover unique DOIs, citation IDs, ordered credits, selected records and agreement between static HTML, JSON and JSON-LD. The Energy Lab tests use Node.js 20 or later and cover the balances, chart data and committed reference results. Test affected pages in a browser with a small viewport, keyboard navigation, both appearances and JavaScript disabled.
 
 ## Editing the site
 
@@ -46,6 +49,6 @@ Start an entry with `hugo new content insights/my-topic/index.md`, `hugo new con
 
 Work locally with Git and the authenticated GitHub CLI. Push changes to the development branch and open a draft PR targeting `main`. Pull requests build and validate the site. Production deployment runs through GitHub Actions on `main` after an approved merge, or on an explicitly authorised manual run from `main`. The archive lives on `legacy-blog-2026`.
 
-Google Analytics 4 uses the measurement ID in `config/production/hugo.toml`. Blowfish adds the tag to production builds. Use the default `hugo server` preview to browse locally without recording analytics. After an approved deployment, visit Zexergy and check the GA4 Realtime report for activity.
+Google Analytics 4 uses the measurement ID in `config/production/hugo.toml`. Production pages outside the interactive experiments use the Blowfish tag. Use the default `hugo server` preview to browse locally without recording analytics. After an approved deployment, visit Zexergy and check the GA4 Realtime report for activity.
 
 Future contributors should read [AGENTS.md](AGENTS.md), the [redesign specification](docs/redesign-specification.md) and the [implementation roadmap](docs/roadmap.md).

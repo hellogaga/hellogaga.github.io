@@ -8,7 +8,9 @@
 <meta name="description" content="{{ $description }}">
 <meta name="author" content="{{ site.Data.profile.name }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="icon" href="{{ "favicon-16x16.png" | relURL }}" type="image/png" sizes="16x16">
 <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}">
 <meta property="og:site_name" content="{{ site.Params.brand }}">
 <meta property="og:title" content="{{ $title }}">
@@ -43,6 +45,6 @@
 {{ if or (eq .Section "research") .Params.related_publications }}
   {{ with resources.Get "js/publications.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
 {{ end }}
-{{ if and hugo.IsProduction site.Config.Services.GoogleAnalytics.ID }}
+{{ if and hugo.IsProduction site.Config.Services.GoogleAnalytics.ID (not (.HasShortcode "experiment")) }}
   {{ partial "analytics/ga.html" . }}
 {{ end }}

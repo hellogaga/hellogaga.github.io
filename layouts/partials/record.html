@@ -3,6 +3,10 @@
 {{ $fields := slice }}
 {{ if and (eq .Section "research") (eq .Params.record "publication") }}
   {{ $record = partial "publication/record.html" . }}
-{{ else if eq .Section "projects" }}{{ $fields = slice "record" "technologies" "status" "sourceURL" "documentationURL" }}{{ end }}
+{{ else if eq .Section "projects" }}{{ $fields = slice "record" "technologies" "status" "sourceURL" "documentationURL" }}
+{{ else if eq .Section "lab" }}
+  {{ with .Resources.Get "reference.json" }}{{ $record = merge $record (dict "reference_url" .Permalink) }}{{ end }}
+  {{ with .Resources.Get "inputs.json" }}{{ $record = merge $record (dict "inputs_url" .Permalink) }}{{ end }}
+{{ end }}
 {{ range $fields }}{{ $key := . }}{{ with index $.Params (lower $key) }}{{ $record = merge $record (dict $key .) }}{{ end }}{{ end }}
 {{ return $record }}
