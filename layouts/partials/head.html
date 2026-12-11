@@ -43,3 +43,6 @@
 {{ if or (eq .Section "research") .Params.related_publications }}
   {{ with resources.Get "js/publications.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
 {{ end }}
+{{ if and hugo.IsProduction site.Config.Services.GoogleAnalytics.ID }}
+  {{ partial "analytics/ga.html" . }}
+{{ end }}
