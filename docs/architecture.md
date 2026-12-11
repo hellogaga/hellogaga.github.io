@@ -4,7 +4,7 @@
 
 Hugo Extended 0.155.3 builds the site without a package install or network requests. The site owns its page shell and visual system. Blowfish 2.98.0 supplies the appearance script, icons, Markdown render hooks and Fuse.js. Project templates take precedence over the vendored theme. The native search dialog requests its local index when opened. Text containers, colours and focus styles are in `assets/css/custom.css`. DM Sans is self-hosted with its SIL Open Font License. Hugo generates responsive WebP previews of the owner-supplied homepage infographic in `assets/images/integrated-energy-system.png`. The image links to the full-resolution original.
 
-The header uses the owner-supplied light and dark wordmarks, cropped and saved at 320 × 88 as WebP files in `assets/images/`. The header displays them at 160 × 44 and retains the accessible home link name. The owner-supplied square Z supplies the favicon, Apple touch and web manifest icons, and the default social image in `static/`.
+The original wordmarks and square Z artwork are stored in `assets/images/brand-originals/`. The header uses cropped 320 × 88 WebP wordmarks from `assets/images/` and displays them at 160 × 44. The favicon, Apple touch and web manifest icons, and the default social image are sized copies of the square Z in `static/`. Hugo only publishes the optimised files used by the site.
 
 Edit identity fields in `data/profile.yaml`. The prior About page supplies the education periods and data analytics background. The contact address and professional links reflect the owner’s updates. The specification supplies the professional identity and positioning. Empty achievement and affiliation lists are omitted from the page. Store only approved public information in this file.
 
