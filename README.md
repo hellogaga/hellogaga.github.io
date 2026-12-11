@@ -26,10 +26,10 @@ Open [the development example](http://localhost:1314/lab/power-to-energy/). Stop
 ```sh
 hugo --gc --minify --cleanDestinationDir --panicOnWarning
 python scripts/validate.py public
-node --experimental-default-type=module --test scripts/test-energy-lab.mjs
+node --test scripts/test-energy-lab.mjs
 ```
 
-The validator uses Python 3.9+ and its standard library. Run it against a production build. It checks generated pages, internal targets and fragments, assets, JSON-LD, discovery endpoints, conditional Plotly loading and the custom domain. Bibliography checks cover unique DOIs, citation IDs, ordered credits, selected records and agreement between static HTML, JSON and JSON-LD. The Energy Lab tests use Node.js 20.10 or later and cover the balances, chart data and committed reference results. Test affected pages in a browser with a small viewport, keyboard navigation, both appearances and JavaScript disabled.
+The validator uses Python 3.9+ and its standard library. Run it against a production build. It checks generated pages, internal targets and fragments, assets, JSON-LD, discovery endpoints, conditional Plotly loading and the custom domain. Bibliography checks cover unique DOIs, citation IDs, ordered credits, selected records and agreement between static HTML, JSON and JSON-LD. The Energy Lab tests use Node.js 20 or later and cover the balances, chart data and committed reference results. Test affected pages in a browser with a small viewport, keyboard navigation, both appearances and JavaScript disabled.
 
 ## Editing the site
 

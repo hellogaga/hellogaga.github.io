@@ -40,7 +40,7 @@ jobs:
           fetch-depth: 0
 
       - name: Test Energy Lab models
-        run: node --experimental-default-type=module --test scripts/test-energy-lab.mjs
+        run: node --test scripts/test-energy-lab.mjs
 
       - name: Setup Pages
         if: github.ref == 'refs/heads/main'
