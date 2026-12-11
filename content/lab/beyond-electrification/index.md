@@ -1,7 +1,8 @@
 ---
 title: Beyond Electrification
 description: Exploring electricity grid constraints and the value of local energy resources.
-draft: true
+date: 2026-12-11
+draft: false
 weight: 10
 fullText: true
 related_publications:

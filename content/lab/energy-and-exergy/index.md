@@ -1,7 +1,8 @@
 ---
 title: Not All Kilowatt-hours Are Equal
 description: Exploring the thermodynamic quality of electricity and heat.
-draft: true
+date: 2026-12-11
+draft: false
 weight: 20
 fullText: true
 related_publications:

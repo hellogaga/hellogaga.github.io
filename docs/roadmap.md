@@ -23,20 +23,21 @@
 - [x] Add static reference results, model and chart source links, browser-only scenario downloads, numerical tests and catalogue integration.
 - [x] Validate the models across their reference cases and input limits. Chrome exercised both experiments at 320, 390 and 1440 pixels in light and dark modes. Checks covered keyboard controls, reset, invalid inputs, resizing, downloads, static fallbacks and local-only requests. Axe-core 4.10.3 reported zero violations for its WCAG 2 A/AA and 2.1 A/AA rules at 320 and 1440 pixels.
 - [x] Validate the clean production build with drafts excluded. A separate local build from a temporary copy verified the release paths, both JSON records, static publication links and inclusion in search, sitemap, RSS and AI indexes.
-- Review the experiments’ scientific presentation and approve release dates. Energy Flexibility and Storage still needs approved equations, datasets, ranges and validation cases.
+- [x] Set 11 December 2026 as the publication date for both experiments.
+- Energy Flexibility and Storage still needs approved equations, datasets, ranges and validation cases.
 
 ## Branding and first Insight
 
 - [x] Add the supplied light and dark header wordmarks and the square Z favicon, touch, app and social icons.
 - [x] Add *Beyond Electrification: The Right Energy for the Right Purpose* as the first Insight draft and link the two companion experiments in context.
 - [x] Check the wordmarks in both appearances across mobile and desktop widths. Validate local draft links, a simulated essay-only release and a simulated joint release with both experiments.
-- Review the essay and approve its publication date. The homepage will include it under Selected insights and projects after release.
+- [x] Set 11 December 2026 as the first Insight’s publication date and include it under Selected insights and projects.
 
 ## Owner content queue
 
 - Review the public biography and education. Supply shareable career entries, achievements and affiliations as desired.
 - Keep the Andaman Islands chapter in draft pending authorship evidence, as requested. Supply a Google Scholar or KTH DiVA person URL if available. Additional works and approved abstracts can be added individually.
-- Supply public project descriptions, technologies, status and source or documentation links. Select the first original insight and featured entries.
+- Supply public project descriptions, technologies, status and source or documentation links.
 - Review historical backlinks and approve any redirects with a genuinely equivalent destination. Review the draft PR and decide when to release.
 
 ## Validation record
