@@ -1,0 +1,27 @@
+{
+  "metrics": [
+    { "label": "Electricity capacity released", "unit": "MWₑ", "value": "capacityReleased" },
+    { "label": "Additional grid capacity avoided", "unit": "MWₑ", "value": "expansionAvoided" },
+    { "label": "Local thermal contribution", "unit": "%", "value": "localHeatPercent" },
+    { "label": "Electricity capacity reduction", "unit": "%", "value": "electricityReductionPercent" }
+  ],
+  "caption": "Heating supply and electricity capacity by configuration",
+  "columns": ["A · Fully electrified heating", "B · Integrated energy system"],
+  "rows": [
+    { "label": "Heat pump output (MWₜₕ)", "values": ["electrified.heatPumpHeat", "integrated.heatPumpHeat"] },
+    { "label": "Recovered waste heat (MWₜₕ)", "values": ["electrified.wasteHeat", "integrated.wasteHeat"] },
+    { "label": "Biomass heat used (MWₜₕ)", "values": ["electrified.biomassHeat", "integrated.biomassHeat"] },
+    { "label": "Total planned heat (MWₜₕ)", "values": ["electrified.plannedHeat", "integrated.plannedHeat"] },
+    { "label": "Source heat to heat pumps (MWₜₕ)", "values": ["electrified.sourceHeat", "integrated.sourceHeat"] },
+    { "label": "Heat pump electricity (MWₑ)", "values": ["electrified.heatPumpElectricity", "integrated.heatPumpElectricity"] },
+    { "label": "Industrial electricity (MWₑ)", "values": ["electrified.industry", "integrated.industry"] },
+    { "label": "Total grid capacity required (MWₑ)", "values": ["electrified.gridRequired", "integrated.gridRequired"] },
+    { "label": "Grid capacity shortfall (MWₑ)", "values": ["electrified.gridShortfall", "integrated.gridShortfall"] },
+    { "label": "Grid headroom (MWₑ)", "values": ["electrified.gridHeadroom", "integrated.gridHeadroom"] },
+    { "label": "Within available grid capacity", "values": ["electrified.feasible", "integrated.feasible"] }
+  ],
+  "notes": [
+    { "label": "Unused waste heat in B", "unit": "MWₜₕ", "value": "unusedWaste" },
+    { "label": "Unused biomass heat in B", "unit": "MWₜₕ", "value": "unusedBiomass" }
+  ]
+}

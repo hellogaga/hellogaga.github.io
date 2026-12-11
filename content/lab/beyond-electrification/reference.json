@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "heating": 100,
+    "industry": 50,
+    "grid": 60,
+    "waste": 40,
+    "biomass": 40,
+    "cop": 3
+  },
+  "results": {
+    "gridAvailable": 60,
+    "electrified": {
+      "wasteHeat": 0,
+      "biomassHeat": 0,
+      "heatPumpHeat": 100,
+      "heatPumpElectricity": 33.333333333333336,
+      "industry": 50,
+      "plannedHeat": 100,
+      "sourceHeat": 66.66666666666666,
+      "gridRequired": 83.33333333333334,
+      "gridShortfall": 23.333333333333343,
+      "gridHeadroom": 0,
+      "feasible": false
+    },
+    "integrated": {
+      "wasteHeat": 40,
+      "biomassHeat": 40,
+      "heatPumpHeat": 20,
+      "heatPumpElectricity": 6.666666666666667,
+      "industry": 50,
+      "plannedHeat": 100,
+      "sourceHeat": 13.333333333333332,
+      "gridRequired": 56.666666666666664,
+      "gridShortfall": 0,
+      "gridHeadroom": 3.3333333333333357,
+      "feasible": true
+    },
+    "capacityReleased": 26.66666666666668,
+    "expansionAvoided": 23.333333333333343,
+    "electricityReductionPercent": 32.000000000000014,
+    "localHeatPercent": 80,
+    "unusedWaste": 0,
+    "unusedBiomass": 0
+  },
+  "interpretation": "With local thermal resources, the integrated configuration fits the same planned heating and industrial electricity services within the grid limit. Fully electrified heating requires additional grid capacity."
+}

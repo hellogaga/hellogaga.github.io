@@ -8,4 +8,15 @@
   {{ partial "record-details.html" . }}
   {{ .Content }}
   {{ partial "publication/related.html" . }}
+  {{ with and (eq .Section "lab") (.Resources.Get "reference.json") }}
+    <section>
+      <h2>Source and reference data</h2>
+      <ul>
+        <li><a href="{{ .RelPermalink }}">Reference inputs and results (JSON)</a></li>
+        {{ range slice (dict "file" "inputs.json" "label" "Input definitions (JSON)") (dict "file" "model.js" "label" "Numerical model (JavaScript)") (dict "file" "chart.js" "label" "Chart source (JavaScript)") }}
+          {{ $label := .label }}{{ with $.Resources.Get .file }}<li><a href="{{ .RelPermalink }}">{{ $label }}</a></li>{{ end }}
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
 </article>{{ end }}

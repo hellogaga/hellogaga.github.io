@@ -9,6 +9,13 @@
 
 - [Complete academic publication list]({{ (site.GetPage "/research/publications").Permalink }})
 
+{{ with partialCached "record-list.html" "lab" "lab" }}
+## Energy Lab experiments
+{{ range . }}
+- [{{ .title }}]({{ .url }}) — {{ .description }}{{ with .reference_url }} [Reference inputs and results]({{ . }}){{ end }}
+{{- end }}
+{{ end }}
+
 ## Machine-readable resources
 
 - [Public profile]({{ "profile.json" | absURL }})

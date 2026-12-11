@@ -1,0 +1,7 @@
+{{- $value := .result -}}
+{{- range split .key "." -}}{{- $value = index $value . -}}{{- end -}}
+{{- if eq (printf "%T" $value) "bool" -}}
+  <strong data-result="{{ .key }}" data-feasible="{{ $value }}">{{ cond $value "Yes" "No" }}</strong>
+{{- else -}}
+  <span data-result="{{ .key }}">{{ printf "%.1f" (float $value) }}</span>
+{{- end -}}

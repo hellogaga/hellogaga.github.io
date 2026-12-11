@@ -1,0 +1,8 @@
+{
+  "metrics": [
+    { "label": "Electrical exergy", "unit": "kWh", "value": "electricalExergy" },
+    { "label": "Thermal exergy", "unit": "kWh", "value": "thermalExergy" },
+    { "label": "Thermal anergy", "unit": "kWh", "value": "thermalAnergy" },
+    { "label": "Thermal exergy fraction", "unit": "%", "value": "thermalExergyPercent" }
+  ]
+}

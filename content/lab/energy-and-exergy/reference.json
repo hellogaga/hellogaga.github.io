@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "energy": 100,
+    "ambient": 0,
+    "temperature": 60
+  },
+  "results": {
+    "energy": 100,
+    "ambient": 0,
+    "temperature": 60,
+    "ambientKelvin": 273.15,
+    "temperatureKelvin": 333.15,
+    "electricalExergy": 100,
+    "thermalExergy": 18.0099054479964,
+    "thermalAnergy": 81.9900945520036,
+    "thermalExergyPercent": 18.0099054479964
+  },
+  "interpretation": "At 60 °C with a 0 °C environment, 18.0% of the heat could ideally become work. The heat may still be useful for heating when it can meet the end-use temperature."
+}

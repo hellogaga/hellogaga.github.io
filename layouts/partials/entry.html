@@ -1,1 +1,1 @@
-<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if and (eq .Section "lab") .Draft }} <small class="draft">Development draft</small>{{ end }}{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
