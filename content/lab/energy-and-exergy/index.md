@@ -41,4 +41,4 @@ The expression applies to heat transferred at a constant temperature. A finite b
 
 ## Further reading
 
-This experiment accompanies the planned essay *Beyond Electrification: The Right Energy for the Right Purpose*. The publications below provide context on integrating electricity and heat. The exergy calculation here follows the thermodynamic model above, independently of those publications’ data.
+This experiment accompanies the essay {{< companion "/insights/beyond-electrification" "Beyond Electrification: The Right Energy for the Right Purpose" >}}. The publications below provide context on integrating electricity and heat. The exergy calculation here follows the thermodynamic model above, independently of those publications’ data.

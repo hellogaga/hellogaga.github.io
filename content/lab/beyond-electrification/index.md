@@ -48,4 +48,4 @@ At the reference inputs, the heat pump in A supplies 100 MWₜₕ from about 33.
 
 ## Further reading
 
-This experiment accompanies the planned essay *Beyond Electrification: The Right Energy for the Right Purpose*. The publications below discuss integrated energy systems and flexibility. The model here uses illustrative inputs and is independent of those studies’ datasets and results.
+This experiment accompanies the essay {{< companion "/insights/beyond-electrification" "Beyond Electrification: The Right Energy for the Right Purpose" >}}. The publications below discuss integrated energy systems and flexibility. The model here uses illustrative inputs and is independent of those studies’ datasets and results.

@@ -23,7 +23,14 @@
 - [x] Add static reference results, model and chart source links, browser-only scenario downloads, numerical tests and catalogue integration.
 - [x] Validate the models across their reference cases and input limits. Chrome exercised both experiments at 320, 390 and 1440 pixels in light and dark modes. Checks covered keyboard controls, reset, invalid inputs, resizing, downloads, static fallbacks and local-only requests. Axe-core 4.10.3 reported zero violations for its WCAG 2 A/AA and 2.1 A/AA rules at 320 and 1440 pixels.
 - [x] Validate the clean production build with drafts excluded. A separate local build from a temporary copy verified the release paths, both JSON records, static publication links and inclusion in search, sitemap, RSS and AI indexes.
-- Review the experiments’ scientific presentation and approve release dates. Add the companion essay link once the essay has a published URL. Energy Flexibility and Storage still needs approved equations, datasets, ranges and validation cases.
+- Review the experiments’ scientific presentation and approve release dates. Energy Flexibility and Storage still needs approved equations, datasets, ranges and validation cases.
+
+## Branding and first Insight
+
+- [x] Add the supplied light and dark header wordmarks and the square Z favicon, touch, app and social icons.
+- [x] Add *Beyond Electrification: The Right Energy for the Right Purpose* as the first Insight draft and link the two companion experiments in context.
+- [x] Check the wordmarks in both appearances across mobile and desktop widths. Validate local draft links, a simulated essay-only release and a simulated joint release with both experiments.
+- Review the essay and approve its publication date. The homepage will include it under Selected insights and projects after release.
 
 ## Owner content queue
 
