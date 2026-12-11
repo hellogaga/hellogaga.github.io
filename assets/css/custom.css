@@ -57,8 +57,8 @@ button { cursor: pointer; }
 .skip:focus { top: .5rem; }
 .masthead { border-bottom: 1px solid var(--line); }
 .masthead-inner { min-height: 80px; display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
-.brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); font-size: 1.65rem; letter-spacing: -.065em; font-weight: 730; text-decoration: none; line-height: 1; }
-.brand:hover { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; flex: none; }
+.brand img { max-width: 100%; height: auto; }
 .masthead nav { margin-left: auto; display: flex; gap: clamp(14px, 2.2vw, 36px); align-items: center; }
 .masthead nav a { color: var(--body); text-decoration: none; font-weight: 560; font-size: .92rem; }
 .masthead nav a:hover, .masthead nav a[aria-current], .masthead nav .active-section { color: var(--teal); text-decoration: underline; text-underline-offset: .45em; }
@@ -137,7 +137,6 @@ dialog [role=status] { margin-top: 10px; }
 }
 @media (max-width: 720px) {
   .masthead-inner { flex-wrap: wrap; gap: 0; padding-top: 12px; }
-  .brand { font-size: 1.45rem; }
   .tools { margin-left: auto; border: 0; }
   .masthead nav { width: 100%; order: 2; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0 10px; margin: 0; }
   .masthead nav a { padding-block: 4px; font-size: .84rem; }

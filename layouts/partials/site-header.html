@@ -1,6 +1,13 @@
 <header class="masthead">
   <div class="shell masthead-inner">
-    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Zexergy home"><img src="{{ "mark.svg" | relURL }}" width="32" height="32" alt="">{{ site.Params.brand }}</a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.brand }} home">
+      {{ range slice "light" "dark" }}
+        {{ $appearance := . }}
+        {{ with resources.Get (printf "images/zexergy-wordmark-%s.webp" $appearance) | fingerprint }}
+          <img class="{{ $appearance }}-only" src="{{ .RelPermalink }}" width="160" height="44" alt="">
+        {{ end }}
+      {{ end }}
+    </a>
     <nav aria-label="Main navigation">
       {{ range site.Menus.main }}
         <a href="{{ .URL }}" {{ if eq $.RelPermalink .URL }}aria-current="page"{{ else if and $.Section (eq $.Section .Page.Section) }}class="active-section"{{ end }}>{{ .Name }}</a>
