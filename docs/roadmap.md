@@ -17,12 +17,19 @@
 - [x] Generate publication JSON, ordered JSON-LD and AI discovery links from the canonical records. Integrate offline bibliography checks into the normal production validator.
 - [x] Record source checks, citation corrections, verified identities and the pending chapter in the [publication verification report](publications-verification.md).
 
+## Energy Lab experiments
+
+- [x] Implement the Beyond Electrification peak-capacity comparison and the Not All Kilowatt-hours Are Equal constant-temperature exergy model as draft leaf bundles.
+- [x] Add static reference results, model and chart source links, browser-only scenario downloads, numerical tests and catalogue integration.
+- [x] Validate the models across their reference cases and input limits. Chrome exercised both experiments at 320, 390 and 1440 pixels in light and dark modes. Checks covered keyboard controls, reset, invalid inputs, resizing, downloads, static fallbacks and local-only requests. Axe-core 4.10.3 reported zero violations for its WCAG 2 A/AA and 2.1 A/AA rules at 320 and 1440 pixels.
+- [x] Validate the clean production build with drafts excluded. A separate local build from a temporary copy verified the release paths, both JSON records, static publication links and inclusion in search, sitemap, RSS and AI indexes.
+- Review the experiments’ scientific presentation and approve release dates. Add the companion essay link once the essay has a published URL. Energy Flexibility and Storage still needs approved equations, datasets, ranges and validation cases.
+
 ## Owner content queue
 
 - Review the public biography and education. Supply shareable career entries, achievements and affiliations as desired.
 - Keep the Andaman Islands chapter in draft pending authorship evidence, as requested. Supply a Google Scholar or KTH DiVA person URL if available. Additional works and approved abstracts can be added individually.
 - Supply public project descriptions, technologies, status and source or documentation links. Select the first original insight and featured entries.
-- For Beyond Electrification, The Quality of Energy, and Energy Flexibility and Storage, supply or approve equations, datasets, units, ranges, limitations and validation cases before publication.
 - Review historical backlinks and approve any redirects with a genuinely equivalent destination. Review the draft PR and decide when to release.
 
 ## Validation record
