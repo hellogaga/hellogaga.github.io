@@ -2,7 +2,7 @@
 title: 'When Everyone Optimises: Who Wins, Who Loses?'
 description: 'Are electricity markets ready for a world of intelligent consumers?'
 date: 2026-12-16
-draft: true
+draft: false
 fullText: true
 ---
 

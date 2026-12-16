@@ -35,9 +35,8 @@
 
 ## Electricity optimisation Insight
 
-- Preview [When Everyone Optimises](http://localhost:1313/insights/when-everyone-optimises/) with `hugo server -D`. The [source article](https://github.com/hellogaga/study_when_everyone_optimizes/blob/4a28fa86c83901c666700522f0d9f266e41f622b/ARTICLE.md) compares 80% and 20% intraday correction for 1,000 households in SE4.
+- [x] Set 16 December 2026 as the publication date for [When Everyone Optimises](http://localhost:1313/insights/when-everyone-optimises/). Preview with `hugo server`. The [source article](https://github.com/hellogaga/study_when_everyone_optimizes/blob/4a28fa86c83901c666700522f0d9f266e41f622b/ARTICLE.md) compares 80% and 20% intraday correction for 1,000 households in SE4.
 - Refresh the article, four charts, results and blank CSV template together from the same study revision. Check the five results CSVs against `results/metadata.json`. The simulation code and instructions live in the public study repository. Keep raw market data outside the site.
-- Owner review and a publication date are pending.
 
 ## Owner content queue
 
