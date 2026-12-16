@@ -39,6 +39,8 @@ The clean build passed checks on 34 HTML files including the 404, 33 sitemap ent
 
 ## Repeat after release
 
+Run `python scripts/check_live.py /insights/beyond-electrification/ --compare public` from the revision that was deployed. The script reads public URLs only. It checks the sitemap, robots rules, [indexing and snippet directives](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag), page, parent link, site search and RSS for individual works. It compares main text, metadata, structured data, page links and presence in both text exports. Omit `--compare public` for a standalone live check. A mismatch before deployment is expected.
+
 Run the [normal checks](../README.md#build-and-validate). Record a baseline at deployment and repeat after two and four weeks. Log the date, service, country, query, returned URL, correct author, cited evidence and stale results. Use the same three queries each time.
 
 - `site:zexergy.com "Beyond Electrification"`

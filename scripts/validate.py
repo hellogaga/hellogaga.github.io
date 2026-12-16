@@ -12,10 +12,16 @@ from xml.etree import ElementTree
 from validate_publications import validate_publications
 
 SECTIONS = ("about", "insights", "lab", "research", "projects")
+SEARCH_BOTS = ("Googlebot", "bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot")
+
+
+def restriction(directives):
+    match = re.search(r"\b(?:noindex|none|nosnippet|max-snippet\s*:\s*0)\b", directives or "", re.I)
+    return match.group() if match else None
 
 
 class Page(HTMLParser):
-    def __init__(self, path):
+    def __init__(self, html):
         super().__init__()
         self.ids = set()
         self.citations = []
@@ -25,15 +31,21 @@ class Page(HTMLParser):
         self.dates = []
         self.graph = []
         self.metadata = {}
+        self.restrictions = []
         self.canonical = None
         self.headings = 0
         self.structured = False
         self.experiment = False
-        self.feed(path.read_text(encoding="utf-8"))
+        self.in_main = False
+        self.main_text = []
+        self.feed(html)
         self.close()
+        self.main_text = " ".join(" ".join(self.main_text).split())
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "main":
+            self.in_main = True
         if tag == "a" and attrs.get("href"):
             self.anchors.add(attrs["href"])
             if attrs.get("rel") == "author":
@@ -52,17 +64,26 @@ class Page(HTMLParser):
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs["href"]
         if tag == "meta":
-            self.metadata[attrs.get("name") or attrs.get("property")] = attrs.get("content")
+            key = attrs.get("name") or attrs.get("property") or ""
+            self.metadata[key] = attrs.get("content")
+            if key.lower() in ("robots", "googlebot", "bingbot"):
+                rule = restriction(attrs.get("content"))
+                if rule:
+                    self.restrictions.append(f"{key} {rule}")
         if tag == "script":
             self.structured = attrs.get("type") == "application/ld+json"
         if "experiment" in attrs.get("class", "").split():
             self.experiment = True
 
     def handle_data(self, data):
+        if self.in_main:
+            self.main_text.append(data)
         if self.structured:
             self.graph.extend(json.loads(data)["@graph"])
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
         if tag == "script":
             self.structured = False
 
@@ -82,7 +103,7 @@ def validate(root):
 
     # File paths on disk retain their case on Linux Pages hosting.
     files = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
-    pages = {name: Page(root / name) for name in sorted(files) if name.endswith(".html")}
+    pages = {name: Page(read(name)) for name in sorted(files) if name.endswith(".html")}
     home = pages["index.html"].canonical
     host = urlsplit(home)
     check(host.netloc == read("CNAME").strip(), "CNAME and canonical hostname differ")
@@ -106,7 +127,8 @@ def validate(root):
             verify_link(name, ref)
         if name != "404.html":
             check(page.graph, f"{name} lacks JSON-LD")
-            check(page.metadata.get("robots") != "noindex", f"{name} is excluded from discovery")
+            check(page.main_text, f"{name} lacks static main content")
+            check(not page.restrictions, f"{name} restricts indexing or snippets: {page.restrictions}")
         has_plotly = any("/plotly-" in link for link in page.links)
         check(has_plotly == page.experiment, f"{name} has incorrect Plotly loading")
         if page.experiment:
@@ -132,7 +154,7 @@ def validate(root):
         url = urljoin(home, name.removesuffix("index.html"))
         check(page.canonical == url == page.metadata.get("og:url"), f"{name} has conflicting canonical URLs")
         crawl[url] = {urljoin(url, link).split("#")[0] for link in page.anchors}
-        for bot in ("Googlebot", "bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"):
+        for bot in SEARCH_BOTS:
             check(robots.can_fetch(bot, url), f"robots.txt blocks {bot} on {url}")
     # Follow real HTML anchors only. A feed or a search entry cannot hide an orphan.
     reached = set()
