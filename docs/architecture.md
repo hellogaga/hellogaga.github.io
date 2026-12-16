@@ -18,11 +18,19 @@ Section introductions live in `content/*/_index.md`. Add entries as leaf bundles
 | `content/insights/<slug>/` | Title, description, date and body. Original essays receive Article JSON-LD. |
 | `content/research/publications/<id>.md` | One reviewed work per file. The overview, catalogue, local record, BibTeX, JSON-LD and `/publications.json` share its publication fields. |
 | `content/projects/<slug>/` | Title, description, `technologies`, `status`, optional `sourceURL` and `documentationURL`. Set `record: software` for SoftwareSourceCode or `record: project` for other case studies. Used by HTML and `/projects.json`. |
-| `content/lab/<slug>/` | Published experiments supply title, description, canonical URL and links to structured inputs and results in `/lab/index.json`. The methodology and controls share a stable page. |
+| `content/lab/<slug>/` | Published experiments supply a canonical page, author, publication date, related URLs and links to model resources in `/lab/index.json`. The public files and labels in `data/lab_resources.yaml` feed the page, catalogue and full text. |
 
 Collection exports are JSON arrays. New public fields must be explicitly mapped through `layouts/partials/record.html`. Page metadata connects the WebSite, Person and canonical page identifiers. About owns the stable `/about/#person` identifier. Breadcrumbs reflect the page hierarchy. The RSS feed includes original entries across the four work sections.
 
 `/robots.txt`, `/sitemap.xml` and `/index.xml` support ordinary crawlers and feed readers. `/llms.txt` links to the authoritative pages and feeds. `/llms-full.txt` combines the verified profile with visible prose from pages whose front matter sets `fullText: true`, followed by the public bibliography. `/index.json` serves site search. Discovery templates filter drafts, future and expired entries, including during draft previews. The Markdown export works from rendered prose to omit internal source comments. Keep private records and secrets outside the repository. Treat a preview built with `-D` as local.
+
+### Publishing and attribution
+
+For Insights, projects and experiments, check the question or conclusion in `description` and set `date` to the approved publication day. Only set `lastmod` for a substantive revision. The byline, structured data and text export use the same author and dates. Keep `fullText: true` for inclusion in the extended reading file. The short index, section list, search and RSS pick up new public entries automatically. Homepage selections remain editorial.
+
+Link the relevant local publication record with Hugo `relref` when citing it in prose. Use `related_publications` below for further reading. The cached `work-links.html` partial resolves rendered links against public pages. It distinguishes links to papers in the text from companion pages and further reading, then supplies structured references, catalogue links and publication backlinks. Use the existing companion shortcode when either page could appear first. No additional SEO fields or separate abstracts are required.
+
+For checks after release, see the [discoverability review](discoverability.md).
 
 ## Academic publications
 
