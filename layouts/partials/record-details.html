@@ -3,6 +3,7 @@
   <div class="publication-detail">
     <p class="byline">{{ if eq $r.contributor_role "editor" }}Editors · {{ end }}{{ partial "publication/byline.html" $r }}</p>
     <p>{{ partial "publication/imprint.html" $r }}</p>
+    {{ with $r.topics }}<ul class="topic-list" aria-label="Research topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{ with $r.credit_note }}<p>{{ . }}</p>{{ end }}
     {{ with $r.isbn }}<p>ISBN {{ . }}</p>{{ end }}
     <p><a href="{{ $r.url }}">{{ with $r.doi }}DOI {{ . }}{{ else }}Open the institutional record{{ end }}</a></p>

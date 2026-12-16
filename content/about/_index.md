@@ -1,5 +1,5 @@
 ---
 title: About
-description: Professional background, areas of expertise, education and contact details for Yang Zhang, PhD.
+description: Yang Zhang, PhD, is an energy specialist and data scientist who studied at KTH Royal Institute of Technology. Explore his research, experience and professional profiles.
 layout: profile
 ---

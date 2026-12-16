@@ -1,12 +1,23 @@
 {{/* Work from rendered HTML so source comments and template parameters stay private. */}}
 {{ $s := replaceRE "(?s)<!--.*?-->" "" .Content }}
 {{ $s = replaceRE "(?is)<(?:script|style)\\b[^>]*>.*?</(?:script|style)>" "" $s }}
-{{ if .HasShortcode "experiment" }}
-  {{ $s = replaceRE "(?is)<form\\b[^>]*>.*?</form>" "" $s }}
-  {{ $s = replaceRE "</(?:caption|tr)>" "\n" $s }}
-  {{ $s = replaceRE "</(?:th|td)>\\s*<(?:th|td)\\b[^>]*>" " | " $s }}
-  {{ $s = replaceRE "</(?:dt|dd)>" "\n" $s }}
+{{ $s = replaceRE "(?is)<form\\b[^>]*>.*?</form>" "" $s }}
+{{/* Keep the destinations of references, companion links and downloads when removing HTML. */}}
+{{ range findRESubmatch `(?s)<a\s[^>]*href="((?:https?://|/)[^"]*)"[^>]*>(.*?)</a>` $s }}
+  {{ $url := index . 1 | htmlUnescape | absURL }}
+  {{ $s = replace $s (index . 0) (printf "[%s](%s)" (index . 2 | plainify) $url) }}
 {{ end }}
+{{ range findRESubmatch `(?s)<img\s[^>]*alt="([^"]*)"[^>]*src="(/[^"]+)"[^>]*>` $s }}
+  {{ $s = replace $s (index . 0) (printf "\n![%s](%s)\n" (index . 1) (index . 2 | absURL)) }}
+{{ end }}
+{{ range findRE `(?s)<ol>.*?</ol>` $s }}
+  {{ $list := . }}
+  {{ range $i, $item := findRE `<li>` . }}{{ $list = replaceRE `<li>\s*(?:<p>)?` (printf "\n%d. " (add $i 1)) $list 1 }}{{ end }}
+  {{ $s = replace $s . $list }}
+{{ end }}
+{{ $s = replaceRE "</(?:caption|tr)>" "\n" $s }}
+{{ $s = replaceRE "</(?:th|td)>\\s*<(?:th|td)\\b[^>]*>" " | " $s }}
+{{ $s = replaceRE "</(?:dt|dd)>" "\n" $s }}
 {{ range seq 6 }}{{ $s = replaceRE (printf "<h%d[^>]*>" .) (printf "\n\n%s " (strings.Repeat (add . 1) "#")) $s }}{{ end }}
 {{ $s = replaceRE "</(?:h[1-6]|p|ul|ol|blockquote)>" "\n\n" $s }}
 {{ $s = replaceRE "<li[^>]*>" "\n- " $s }}

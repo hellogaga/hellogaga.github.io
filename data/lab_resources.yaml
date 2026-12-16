@@ -1,0 +1,15 @@
+- key: reference_url
+  file: reference.json
+  label: Reference inputs and results (JSON)
+- key: inputs_url
+  file: inputs.json
+  label: Input definitions (JSON)
+- key: display_url
+  file: display.json
+  label: Result labels and units (JSON)
+- key: model_url
+  file: model.js
+  label: Numerical model (JavaScript)
+- key: chart_url
+  file: chart.js
+  label: Chart source (JavaScript)

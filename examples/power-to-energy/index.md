@@ -2,6 +2,7 @@
 title: Power to energy
 description: A development example for checking the Energy Lab controls and chart.
 draft: true
+fullText: true
 ---
 ## Method
 
