@@ -4,6 +4,6 @@
   <atom:link href="{{ "index.xml" | absURL }}" rel="self" type="application/rss+xml"/>
   {{ range site.RegularPages.ByDate.Reverse }}{{ if and (ne .Section "about") (partial "is-public.html" .) }}
   <item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid>
-    <description>{{ .Description }}</description>{{ with .Date }}<pubDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}</item>
+    <description>{{ partial "page-description.html" . }}</description>{{ with .PublishDate }}<pubDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}</item>
   {{ end }}{{ end }}
 </channel></rss>

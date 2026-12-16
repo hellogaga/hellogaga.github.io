@@ -5,8 +5,17 @@
   {{ $record = partial "publication/record.html" . }}
 {{ else if eq .Section "projects" }}{{ $fields = slice "record" "technologies" "status" "sourceURL" "documentationURL" }}
 {{ else if eq .Section "lab" }}
-  {{ with .Resources.Get "reference.json" }}{{ $record = merge $record (dict "reference_url" .Permalink) }}{{ end }}
-  {{ with .Resources.Get "inputs.json" }}{{ $record = merge $record (dict "inputs_url" .Permalink) }}{{ end }}
+  {{ range site.Data.lab_resources }}
+    {{ $key := .key }}
+    {{ with $.Resources.Get .file }}{{ $record = merge $record (dict $key .Permalink) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if in (slice "lab" "projects") .Section }}
+  {{ $record = merge $record (dict "author_url" (site.GetPage "/about").Permalink) }}
+  {{ with .PublishDate }}{{ $record = merge $record (dict "date_published" (.Format "2006-01-02")) }}{{ end }}
+  {{ with index (partialCached "work-links.html" site) .Permalink }}
+    {{ $record = merge $record (dict "related_urls" (uniq (.related | append .cited))) }}
+  {{ end }}
 {{ end }}
 {{ range $fields }}{{ $key := . }}{{ with index $.Params (lower $key) }}{{ $record = merge $record (dict $key .) }}{{ end }}{{ end }}
 {{ return $record }}

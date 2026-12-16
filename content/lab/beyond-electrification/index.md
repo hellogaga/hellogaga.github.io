@@ -1,6 +1,6 @@
 ---
 title: Beyond Electrification
-description: Exploring electricity grid constraints and the value of local energy resources.
+description: Compare peak grid capacity for two district heating systems. See how waste heat and biomass change heat pump demand and the need for a larger grid connection.
 date: 2026-12-11
 draft: false
 weight: 10

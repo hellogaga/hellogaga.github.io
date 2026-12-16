@@ -1,6 +1,6 @@
 ---
 title: 'Beyond Electrification: The Right Energy for the Right Purpose'
-description: Some thoughts on grid constraints, energy quality and the role of local heat in integrated energy systems.
+description: How can district heating ease pressure on the electricity grid? Explore when recovered heat can complement heat pumps and how exergy helps explain the choice.
 date: 2026-12-11
 draft: false
 fullText: true

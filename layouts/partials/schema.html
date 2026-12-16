@@ -1,5 +1,5 @@
 {{ $person := partialCached "person.html" site }}
-{{ $author := dict "@id" (index $person "@id") }}
+{{ $author := dict "@id" (index $person "@id") "@type" "Person" "name" $person.name "url" $person.url }}
 {{ $website := dict "@type" "WebSite" "@id" (print site.Home.Permalink "#website") "name" site.Title "url" site.Home.Permalink "inLanguage" "en-GB" "creator" $author }}
 {{ $node := dict "@type" "WebPage" "@id" (print .Permalink "#page") "url" .Permalink "name" .Title "description" (partial "page-description.html" .) "isPartOf" (dict "@id" (index $website "@id")) }}
 {{ $graph := slice $website }}
@@ -18,8 +18,23 @@
 {{ else if .IsPage }}
   {{ $r := partial "record.html" . }}
   {{ $work := dict "@id" (print .Permalink "#work") "@type" "CreativeWork" "name" .Title "description" .Description "url" .Permalink "mainEntityOfPage" (dict "@id" (index $node "@id")) }}
-  {{ if eq .Section "insights" }}{{ $work = merge $work (dict "@type" "Article" "headline" .Title "author" $author) }}
+  {{ if in (slice "insights" "lab" "projects") .Section }}
+    {{ $work = merge $work (dict "author" $author "inLanguage" "en-GB") }}
     {{ with .PublishDate }}{{ $work = merge $work (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+    {{ if .Lastmod.After .PublishDate }}{{ $work = merge $work (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+    {{ with index (partialCached "work-links.html" site) .Permalink }}
+      {{ range $key, $urls := dict "citation" .cited "mentions" .related }}
+        {{ $refs := slice }}
+        {{ range $urls }}{{ $refs = $refs | append (dict "@id" (print . "#work")) }}{{ end }}
+        {{ with $refs }}{{ $work = merge $work (dict $key .) }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if eq .Section "insights" }}
+    {{ $work = merge $work (dict "@type" "Article" "headline" .Title "articleSection" .CurrentSection.Title) }}
+  {{ else if and (eq .Section "lab") (.HasShortcode "experiment") }}
+    {{ $work = merge $work (dict "@type" "LearningResource" "learningResourceType" "Interactive simulation") }}
+    {{ with $r.model_url }}{{ $work = merge $work (dict "hasPart" (dict "@type" "SoftwareSourceCode" "url" . "programmingLanguage" "JavaScript")) }}{{ end }}
   {{ else if and (eq .Section "research") (eq .Params.record "publication") }}
     {{ $work = merge (partial "publication/schema.html" $r) (dict "mainEntityOfPage" (dict "@id" (index $node "@id"))) }}
   {{ else if and (eq .Section "projects") (eq .Params.record "software") }}

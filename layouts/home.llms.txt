@@ -1,6 +1,6 @@
 # {{ site.Title }}
 
-> {{ site.Data.profile.role }}. {{ site.Data.profile.introduction }}
+> {{ site.Params.brand }} is {{ site.Data.profile.name }}’s independent site for energy systems research, analysis and interactive models.
 
 ## Authoritative pages
 {{ range site.Menus.main }}
@@ -9,12 +9,16 @@
 
 - [Complete academic publication list]({{ (site.GetPage "/research/publications").Permalink }})
 
-{{ with partialCached "record-list.html" "lab" "lab" }}
-## Energy Lab experiments
+{{- range slice "insights" "lab" "projects" }}
+{{- $section := site.GetPage (printf "/%s" .) }}
+{{- with where (where (partialCached "public-pages.html" site) "IsPage" true) "Section" . }}
+
+## {{ $section.Title }}
 {{ range . }}
-- [{{ .title }}]({{ .url }}) — {{ .description }}{{ with .reference_url }} [Reference inputs and results]({{ . }}){{ end }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .PublishDate }} ({{ .Format "2006-01-02" }}){{ end }} — {{ .Description }}{{ with .Resources.Get "reference.json" }} [Reference inputs and results]({{ .Permalink }}){{ end }}
 {{- end }}
-{{ end }}
+{{- end }}
+{{- end }}
 
 ## Machine-readable resources
 

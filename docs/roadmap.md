@@ -33,6 +33,11 @@
 - [x] Check the wordmarks in both appearances across mobile and desktop widths. Validate local draft links, a simulated essay-only release and a simulated joint release with both experiments.
 - [x] Set 11 December 2026 as the first Insight’s publication date and include it under Selected insights and projects.
 
+## Electricity optimisation Insight
+
+- [x] Set 16 December 2026 as the publication date for [When Everyone Optimises](http://localhost:1313/insights/when-everyone-optimises/). Preview with `hugo server`. The [source article](https://github.com/hellogaga/study_when_everyone_optimizes/blob/4a28fa86c83901c666700522f0d9f266e41f622b/ARTICLE.md) compares 80% and 20% intraday correction for 1,000 households in SE4.
+- Refresh the article, four charts, results and blank CSV template together from the same study revision. Check the five results CSVs against `results/metadata.json`. The simulation code and instructions live in the public study repository. Keep raw market data outside the site.
+
 ## Owner content queue
 
 - Review the public biography and education. Supply shareable career entries, achievements and affiliations as desired.
@@ -54,3 +59,9 @@
 - At 320, 375 and 1366 pixels, Chromium checked the Research overview, complete bibliography and a publication detail with BibTeX expanded. Axe-core 4.10.3 returned zero violations under its WCAG 2 A/AA and 2.1 A/AA rules on these three pages in dark mobile and light desktop views.
 - Chromium exercised first-author and selected filters, type, topic, year, multiple search terms, accented names, combined filters, reset, no results and copying by keyboard. With JavaScript disabled, all 23 works, their external title links, native citation disclosures and the six selected papers were accessible.
 - A temporary content build exercised explicit references from an Insight, rejected missing and draft IDs, and confirmed that changing a selection updated the overview. The draft chapter was absent from the production bibliography, discovery feeds and sitemap.
+
+## Search and AI discoverability
+
+- [x] Audit the live essay and retired URLs. Connect authors, dates, source links, related work and reproducible model resources across HTML, structured data and text exports.
+- [x] Extend offline validation with crawl paths, canonical consistency, author and date checks, research return links and model resources. Test release and unpublished examples outside the repository.
+- [ ] After release approval, complete the [owner checklist and visibility checks](discoverability.md#owner-checklist).

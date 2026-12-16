@@ -5,6 +5,9 @@ defaultContentLanguage = "en"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
 [markup.goldmark.renderer]
   unsafe = false
 

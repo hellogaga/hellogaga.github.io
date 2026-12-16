@@ -1,6 +1,7 @@
 {{- $label := .Get 1 -}}
-{{- with site.GetPage (.Get 0) -}}
-  <a href="{{ .RelPermalink }}">{{ $label }}</a>
+{{- $target := site.GetPage (.Get 0) -}}
+{{- if and $target (or (partial "is-public.html" $target) (not (partial "is-public.html" .Page))) -}}
+  <a href="{{ $target.RelPermalink }}">{{ $label }}</a>
 {{- else -}}
   {{- $label -}}
 {{- end -}}

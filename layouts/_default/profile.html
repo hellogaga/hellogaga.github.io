@@ -8,6 +8,9 @@
   <h2>Areas of expertise</h2><dl>{{ range $p.expertise }}<dt>{{ .title }}</dt><dd>{{ .description }}</dd>{{ end }}</dl>
   {{ with $p.experience }}<h2>Experience</h2>{{ range . }}<p>{{ . }}</p>{{ end }}{{ end }}
   <h2>Education</h2><dl>{{ range $p.education }}<dt>{{ .degree }}</dt><dd>{{ .institution }}<br><small>{{ .period }}</small></dd>{{ end }}</dl>
+  <h2>Research and professional profiles</h2>
+  <p>Explore my <a href="{{ (site.GetPage "/research").RelPermalink }}">doctoral research</a> and <a href="{{ (site.GetPage "/research/publications").RelPermalink }}">academic publications</a>, or try the models in the <a href="{{ (site.GetPage "/lab").RelPermalink }}">Energy Lab</a>.</p>
+  {{ partial "academic-profiles.html" . }}
   {{ with $p.achievements }}<h2>Selected achievements</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   {{ with $p.affiliations }}<h2>Professional affiliations</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   <h2 id="contact">Contact</h2><p><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>{{ partial "profiles.html" . }}

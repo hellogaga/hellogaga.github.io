@@ -1,0 +1,29 @@
+{{/* Resolve only links to published works. Reuse the links in the prose and the curated reading lists. */}}
+{{ $pages := partialCached "public-pages.html" site }}
+{{ $targets := dict }}
+{{ range where $pages "IsPage" true }}
+  {{ $targets = merge $targets (dict .RelPermalink . .Permalink .) }}
+{{ end }}
+{{ $links := dict }}
+{{ range where $pages "IsPage" true }}
+  {{ if in (slice "insights" "lab" "projects") .Section }}
+    {{ $cited := slice }}
+    {{ $related := slice }}
+    {{ range findRESubmatch `<a\s[^>]*href="([^"#?]+)` .Content }}
+      {{ with index $targets (index . 1) }}
+        {{ if eq .Params.record "publication" }}
+          {{ $cited = $cited | append .Permalink }}
+        {{ else }}
+          {{ $related = $related | append .Permalink }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ range .Params.related_publications }}
+      {{ with site.GetPage (printf "/research/publications/%s" .) }}
+        {{ if partial "is-public.html" . }}{{ $related = $related | append .Permalink }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ $links = merge $links (dict .Permalink (dict "cited" (uniq $cited) "related" (uniq $related))) }}
+  {{ end }}
+{{ end }}
+{{ return $links }}

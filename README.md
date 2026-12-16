@@ -47,6 +47,10 @@ Start an entry with `hugo new content insights/my-topic/index.md`, `hugo new con
 
 ## Review and release
 
+The [discoverability review and owner checklist](docs/discoverability.md) cover search verification, stale results and repeatable retrieval tests. The production validator follows ordinary HTML links from home and checks author, date, canonical URL, crawler access and experiment resources across outputs.
+
+Run `python scripts/check_live.py` to check the published essay over HTTPS. After an approved deployment, use `python scripts/check_live.py /insights/beyond-electrification/ --compare public` to compare with the production build. Substitute another published page path as required. This optional network check runs separately from CI.
+
 Work locally with Git and the authenticated GitHub CLI. Push changes to the development branch and open a draft PR targeting `main`. Pull requests build and validate the site. Production deployment runs through GitHub Actions on `main` after an approved merge, or on an explicitly authorised manual run from `main`. The archive lives on `legacy-blog-2026`.
 
 Google Analytics 4 uses the measurement ID in `config/production/hugo.toml`. Production pages outside the interactive experiments use the Blowfish tag. Use the default `hugo server` preview to browse locally without recording analytics. After an approved deployment, visit Zexergy and check the GA4 Realtime report for activity.

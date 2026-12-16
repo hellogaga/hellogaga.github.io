@@ -9,6 +9,12 @@
 
 [Professional profile]({{ (site.GetPage "/about").Permalink }})
 
+{{ range $p.experience }}{{ . }}
+{{ end }}
+{{ range ($p.profiles | append $p.academic_profiles) }}
+- [{{ .name }}]({{ .url }})
+{{- end }}
+
 ### Areas of expertise
 {{ range $p.expertise }}
 - **{{ .title }}** — {{ .description }}
@@ -24,13 +30,29 @@
 
 [Canonical page]({{ .Permalink }})
 
+{{ if and .IsPage (in (slice "insights" "lab" "projects") .Section) -}}
+By [{{ $p.name }}]({{ (site.GetPage "/about").Permalink }}){{ with .PublishDate }} · Published {{ .Format "2006-01-02" }}{{ end }}{{ if .Lastmod.After .PublishDate }} · Updated {{ .Lastmod.Format "2006-01-02" }}{{ end }}
+
+{{ end -}}
 {{ .Description }}
 
 {{ partial "public-markdown.html" . }}
+{{ if and .IsPage (in (slice "lab" "projects") .Section) }}
+{{ $r := partial "record.html" . }}
+{{ range site.Data.lab_resources }}{{ $label := .label }}{{ with index $r .key }}- [{{ $label }}]({{ . }})
+{{ end }}{{ end }}{{ with $r.sourceURL }}- [Source repository]({{ . }})
+{{ end }}{{ with $r.documentationURL }}- [Project documentation]({{ . }})
+{{ end }}{{ end }}
+{{ with .Params.related_publications }}
+### Related publications
+{{ range . }}{{ with site.GetPage (printf "/research/publications/%s" .) }}{{ if partial "is-public.html" . }}
+- [{{ .Title }}]({{ .Permalink }})
+{{- end }}{{ end }}{{ end }}
+{{ end }}
 {{ end }}{{ end }}
 ## Academic publications
 
 [Research overview]({{ (site.GetPage "/research").Permalink }}) · [Complete publication list]({{ (site.GetPage "/research/publications").Permalink }}) · [Publication database]({{ "publications.json" | absURL }})
 {{ range partialCached "record-list.html" "research" "research" }}
-- {{ if eq .contributor_role "editor" }}Edited by {{ end }}{{ delimit .authors ", " }} ({{ .year }}). [{{ .title }}]({{ .url }}). {{ .venue }}.{{ with .credit_note }} {{ . }}{{ end }}
+- {{ if eq .contributor_role "editor" }}Edited by {{ end }}{{ delimit .authors ", " }} ({{ .year }}). [{{ .title }}]({{ .url }}). {{ .venue }}. [Record and BibTeX]({{ .record_url }}){{ with .credit_note }} {{ . }}{{ end }}
 {{- end }}

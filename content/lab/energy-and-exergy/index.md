@@ -1,6 +1,6 @@
 ---
 title: Not All Kilowatt-hours Are Equal
-description: Exploring the thermodynamic quality of electricity and heat.
+description: Calculate the exergy of heat and electricity. Change the supply and ambient temperatures to see how much of the heat could ideally become useful work.
 date: 2026-12-11
 draft: false
 weight: 20
