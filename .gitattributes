@@ -1,2 +1,5 @@
 # Preserve the upstream distribution byte-for-byte, including on Windows.
 assets/vendor/*.min.js -text -diff linguist-vendored
+
+# Preserve the checksums in the study's results/metadata.json.
+content/insights/when-everyone-optimises/results/*.csv text eol=lf
