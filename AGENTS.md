@@ -9,5 +9,21 @@ Zexergy is Yang Zhang’s independent professional knowledge hub for energy syst
 - Use semantic HTML, clear headings, accessible colours, keyboard controls and responsive layouts in both appearances. Keep content readable without JavaScript.
 - Document lab methods, units, defaults, precision and limitations in Markdown. Keep the model independent of controls and charts. Run experiments entirely in the browser and load the pinned Plotly bundle only on experiment pages.
 - Keep each academic work in one Research publication record with a permanent ID, verified source and complete ordered credits. Document discrepancies in `docs/publications-verification.md`. Reference works from other pages by ID.
-- Generate discovery feeds, search and JSON-LD from public content and explicit public fields. Keep stable canonical URLs and person identifiers. Keep credentials, private records, employer material and internal notes outside publishable sources.
-- Preview with `hugo server`. Before delivery, run `hugo --gc --minify --cleanDestinationDir --panicOnWarning` and `python scripts/validate.py public`. Check navigation, mobile and desktop, both appearances, search and relevant lab controls in a browser. Review the diff, update implementation docs and record outstanding owner inputs.
+- Keep credentials, private records, employer material and internal notes outside publishable sources.
+
+## Search and AI discoverability
+
+Treat discoverability and accurate attribution as acceptance criteria for every change to public content, templates, navigation or publishing. Follow the [authoring guidance](docs/architecture.md#publishing-and-attribution) and [discoverability checks](docs/discoverability.md).
+
+- Give each page a specific title and description that explain its subject or contribution. Write for readers, avoid keyword stuffing and preserve the author’s technical conclusions.
+- Keep every public page reachable from the homepage through ordinary HTML links. Preserve canonical URLs, crawler access and snippet eligibility. Link relevant Insights, Energy Lab experiments, Research records and Projects in context.
+- Show authorship, publication dates and sources on each published work. Keep JSON-LD consistent with visible credits and dates. Use `data/profile.yaml` and the stable `/about/#person` identifier for Yang Zhang. Set `lastmod` only for substantive revisions.
+- Keep the argument, evidence, methods and limitations readable without JavaScript. For experiments, expose a worked example, inputs, units, reference results and model source.
+- Use shared Hugo templates so new work automatically appears in the appropriate search index, sitemap, RSS, JSON-LD, catalogues and AI reading files. Generate these from public content and explicit public fields. Preserve source links and attribution in text exports. Exclude drafts, future and expired entries from public discovery outputs, including during local previews.
+- Verify affected pages and discovery outputs in the production build. Distinguish technical readiness from observed indexing, rankings and AI citations. Report external outcomes only when verified.
+
+## Delivery checks
+
+- Preview with `hugo server`. Check navigation, mobile and desktop, both appearances, search and relevant lab controls in a browser.
+- Before delivery, run `hugo --gc --minify --cleanDestinationDir --panicOnWarning` and `python scripts/validate.py public`.
+- Review the diff, update implementation docs and record outstanding owner inputs.
